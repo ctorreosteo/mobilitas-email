@@ -348,18 +348,20 @@ def festone_alto():
 
 
 # Il titolo dell'email 00, uguale nelle due versioni (con la storia e senza).
-TITOLO_00 = (("A Natale qualcuno", "bianco", 44), ("farà finta", "menta", 62), ("di stare bene.", "menta", 62))
+TITOLO_00 = (("Ti ricordi", "bianco", 40), ("chi preparava", "menta", 56), ("il Natale?", "menta", 56))
 
 
-def testata(righe=TITOLO_00, nome="testata_00", corpo=66, alto=114, specchio=False):
+def testata(righe=TITOLO_00, nome="testata_00", corpo=66, alto=70, specchio=False, h=410):
     """Notte di Natale: cielo, luminarie, montagne, paese innevato e il titolo.
 
     righe = le righe del titolo, ognuna (testo, "bianco" oppure "menta") oppure (testo, colore, grandezza);
     corpo = grandezza del carattere delle righe che non ne indicano una;
     alto = distanza del titolo dal bordo in alto;
-    specchio = True gira la scena (luna e casa a sinistra, albero a destra): così ogni email ha la sua notte.
+    specchio = True gira la scena (luna e casa a sinistra, albero a destra): così ogni email ha la sua notte;
+    h = altezza della testata: il paesaggio è disegnato per 500 punti e sale di quanto serve (meno cielo, testata più bassa).
     """
-    w, h = 568, 500
+    w = 568
+    su = 500 - h
     rng = random.Random(11)
     s = ""
     s += """<linearGradient id="cielo" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#002552"/><stop offset=".42" stop-color="#083A80"/><stop offset=".78" stop-color="#1557A8"/><stop offset="1" stop-color="#3B80CC"/></linearGradient>"""
@@ -370,7 +372,7 @@ def testata(righe=TITOLO_00, nome="testata_00", corpo=66, alto=114, specchio=Fal
     s += '<ellipse cx="284" cy="330" rx="240" ry="60" fill="#72FA93" opacity=".12" filter="url(#sfoca30)"/>'
     # stelle
     for _ in range(90):
-        x, y = rng.uniform(0, w), rng.uniform(0, 330)
+        x, y = rng.uniform(0, w), rng.uniform(0, 330 - su)
         s += f'<circle cx="{f(x)}" cy="{f(y)}" r="{rng.choice([0.6, 0.8, 1.0, 1.3]):.1f}" fill="#FFFFFF" opacity="{rng.uniform(0.25, 0.9):.2f}"/>'
     for x, y, r, col in [(44, 96, 7, "#FFFFFF"), (528, 118, 8, ORO), (92, 262, 5, ORO), (486, 268, 5, "#FFFFFF"),
                          (300, 74, 5, "#FFFFFF"), (520, 210, 4, "#FFFFFF"), (30, 190, 4, "#FFFFFF")]:
@@ -379,7 +381,8 @@ def testata(righe=TITOLO_00, nome="testata_00", corpo=66, alto=114, specchio=Fal
     s += '<circle cx="486" cy="86" r="46" fill="#FFF3C9" opacity=".20" filter="url(#sfoca8)"/>'
     s += '<circle cx="486" cy="86" r="24" fill="#FFF6DA"/><circle cx="478" cy="80" r="4.5" fill="#F0E2B4" opacity=".8"/><circle cx="494" cy="94" r="3" fill="#F0E2B4" opacity=".8"/><circle cx="492" cy="78" r="2" fill="#F0E2B4" opacity=".7"/>'
 
-    # montagne
+    # montagne (da qui in giù il paesaggio sale di «su» punti)
+    s += f'<g transform="translate(0 {-su})">'
     s += '<path d="M-10,410L60,318L104,356L168,286L236,366L300,322L372,378L430,300L498,362L548,326L590,372L590,460L-10,460Z" fill="#0A2F6B"/>'
     for cima in ["M60,318L84,338L70,336L60,348L50,336L38,346Z", "M168,286L196,320L180,314L168,330L156,316L140,322Z",
                  "M430,300L456,330L442,326L430,342L418,328L402,336Z", "M300,322L318,342L306,340L300,350L292,340L280,346Z",
@@ -408,6 +411,7 @@ def testata(righe=TITOLO_00, nome="testata_00", corpo=66, alto=114, specchio=Fal
     s += '<path d="M-10,486Q160,462 330,484T590,474L590,510L-10,510Z" fill="#FFFFFF"/>'
     s += abete(22, 500, 60, 40, piani=3, grad="g-abete-notte")
     s += abete(548, 502, 54, 36, piani=3, grad="g-abete-notte")
+    s += "</g>"
 
     # luminarie in alto
     fili = [((-10, 4), (142, 78), (284, 10)), ((284, 10), (426, 78), (578, 4))]
@@ -429,7 +433,7 @@ def testata(righe=TITOLO_00, nome="testata_00", corpo=66, alto=114, specchio=Fal
         filtro = ' filter="url(#sfoca2)"' if r > 2.5 else ""
         s += f'<circle cx="{f(x)}" cy="{f(y)}" r="{r}" fill="#FFFFFF" opacity="{rng.uniform(0.45, 0.95):.2f}"{filtro}/>'
     for x, y, r in [(70, 150, 9), (508, 170, 8), (40, 300, 7), (536, 290, 7)]:
-        s += fiocco_neve(x, y, r, op=0.55, larg=1.1)
+        s += fiocco_neve(x, y * h / 500, r, op=0.55, larg=1.1)
 
     rilievo_b = "0 2px 0 #1B4E92, 0 4px 0 #0B3366, 0 6px 0 rgba(0,37,82,.6), 0 18px 32px rgba(0,37,82,.55)"
     rilievo_v = "0 2px 0 #3FD86B, 0 4px 0 #23A653, 0 6px 0 rgba(0,37,82,.55), 0 0 42px rgba(114,250,147,.5), 0 18px 32px rgba(0,37,82,.5)"
@@ -533,7 +537,7 @@ def bosco():
 
 def testata_v2():
     """Testata della versione senza storia: il titolo è la frase chiave dell'email."""
-    testata(TITOLO_00, nome="testata_00_v2", alto=114)
+    testata(TITOLO_00, nome="testata_00_v2")
 
 
 def stellina_01():
