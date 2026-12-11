@@ -759,8 +759,8 @@ def salotto_01(nome="testata_01_v2"):
     s += "".join(tinte) + "".join(linee) + stella_cima
 
     testo = f'<div style="position:absolute;left:0;top:26px;width:{w}px;text-align:center;white-space:nowrap;">'
-    testo += '<div style="font-size:29px;line-height:34px;font-weight:800;letter-spacing:-0.6px;color:#FFFFFF;">Quest’anno l’hai trovato</div>'
-    testo += f'<div style="font-size:58px;line-height:62px;font-weight:900;letter-spacing:-2.4px;color:{MENTA};">un po’ più curvo?</div>'
+    testo += '<div style="font-size:29px;line-height:34px;font-weight:800;letter-spacing:-0.6px;color:#FFFFFF;">Ogni anno qualcuno dice:</div>'
+    testo += f'<div style="font-size:50px;line-height:62px;font-weight:900;letter-spacing:-2px;color:{MENTA};">«Facciamo la foto!»</div>'
     testo += "</div>"
     scatta(nome, w, h, svg(w, h, s) + testo, jpg=True)
 
