@@ -761,11 +761,225 @@ def salotto_01(nome="testata_01_v2"):
     scatta(nome, w, h, svg(w, h, s) + testo, jpg=True)
 
 
+# ---------------------------------------------------------------- email 02: la porta di casa, di sera
+# Terzo set di illustrazioni, diverso da 00 (notte innevata) e 01 (salotto): la porta d'ingresso con
+# la ghirlanda, le scale con il corrimano, il bastone nel portaombrelli. Fondo verde abete, linea crema.
+
+VERDE_02, VERDE_CHIARO, LINEA_02, CREMA_02 = "#0F4E3A", "#2C9A68", "#F6E3B0", "#FFF3D6"
+
+
+def porta_02(nome="testata_02_v2"):
+    """Testata della 02: il titolo e, sotto, la porta di casa disegnata a linea (stile biglietto stampato)."""
+    w, h = 568, 300
+    tinte, linee = [], []
+
+    def tinta(d, colore, dx=3.0, dy=3.0):
+        tinte.append(f'<path d="{d}" fill="{colore}" transform="translate({dx} {dy})"/>')
+
+    def linea(d, larg=1.9, colore=LINEA_02, pieno="none"):
+        linee.append(f'<path d="{d}" fill="{pieno}" stroke="{colore}" stroke-width="{larg}" stroke-linecap="round" stroke-linejoin="round"/>')
+
+    P = 264
+    cx = 284
+    # lampione a sinistra
+    linea(f"M62,{P}V168", 2.4)
+    lamp = "M52,168H72L68,148H56Z"
+    tinta(lamp, ORO, 2, 2)
+    linea(lamp)
+    linea("M50,146H74M62,146V140", 2.2)
+    # finestra accesa
+    fin = f"M124,{P - 30}V180H196V{P - 30}Z"
+    tinta(fin, ORO)
+    linea(fin)
+    linea(f"M160,180V{P - 30}M124,206H196")
+    linea(f"M116,{P - 27}H204", 2.6)
+    tinte.append(f'<path d="M118,{P - 28}Q138,{P - 38} 160,{P - 31}T202,{P - 28}Z" fill="#FFFFFF"/>')
+    # scalini
+    s1 = f"M{cx - 52},{P}V{P - 11}H{cx + 52}V{P}Z"
+    s2 = f"M{cx - 42},{P - 11}V{P - 22}H{cx + 42}V{P - 11}Z"
+    for d in (s1, s2):
+        tinta(d, CREMA_02, 2, 2)
+        linea(d)
+    # porta ad arco, con la cornice
+    Y = P - 22
+    porta = f"M{cx - 28},{Y}V{Y - 56}A28,28 0 0 1 {cx + 28},{Y - 56}V{Y}Z"
+    tinta(porta, ROSSO)
+    linea(porta)
+    linea(f"M{cx - 36},{Y}V{Y - 56}A36,36 0 0 1 {cx + 36},{Y - 56}V{Y}")
+    tinte.append(f'<circle cx="{cx + 19}" cy="{Y - 30}" r="2.8" fill="{ORO}"/>')
+    # ghirlanda sulla porta
+    linee.append(f'<circle cx="{cx}" cy="{Y - 52}" r="12" fill="none" stroke="{VERDE_CHIARO}" stroke-width="7"/>')
+    linee.append(f'<circle cx="{cx}" cy="{Y - 52}" r="12" fill="none" stroke="{LINEA_02}" stroke-width="1.3" stroke-dasharray="1.5 5" stroke-linecap="round"/>')
+    linee.append(f'<path d="M{cx},{Y - 41}l-7,7v-9zM{cx},{Y - 41}l7,7v-9z" fill="{ROSSO}" stroke="{LINEA_02}" stroke-width="1.2" stroke-linejoin="round"/>')
+    # lanterna accanto alla porta
+    lant = f"M{cx - 62},{Y - 44}H{cx - 50}V{Y - 28}H{cx - 62}Z"
+    tinta(lant, ORO, 2, 2)
+    linea(lant, 1.6)
+    linea(f"M{cx - 64},{Y - 44}L{cx - 56},{Y - 52}L{cx - 48},{Y - 44}M{cx - 56},{Y - 52}V{Y - 58}H{cx - 46}", 1.6)
+    # corrimano delle scale
+    linea(f"M{cx + 62},{P}V{P - 30}L{cx + 42},{P - 50}V{P - 22}", 2.4)
+    # portaombrelli con il bastone e l'ombrello
+    bx = cx + 104
+    vaso = f"M{bx - 11},{P - 32}H{bx + 11}L{bx + 9},{P}H{bx - 9}Z"
+    linea(f"M{bx - 4},{P - 30}V{P - 78}A7,7 0 0 1 {bx + 10},{P - 78}V{P - 72}", 3.4)
+    linea(f"M{bx + 5},{P - 30}L{bx + 12},{P - 64}", 2.4, ROSSO)
+    linea(f"M{bx + 12},{P - 64}q2,-7 7,-3", 2.0, ROSSO)
+    tinta(vaso, CREMA_02, 2, 2)
+    linea(vaso, pieno=VERDE_02)
+    linea(f"M{bx - 10},{P - 22}H{bx + 10}", 1.4)
+    # abete in vaso, con le luci
+    ax, cima = 462, 168
+    piani = []
+    for k in range(4):
+        ty = cima + k * 19
+        by = ty + 32
+        mezzo = 16 + k * 8
+        piani.append(f"M{ax},{ty}L{ax + mezzo},{by}Q{ax},{by - 6} {ax - mezzo},{by}Z")
+    for d in reversed(piani):
+        tinta(d, VERDE_CHIARO)
+    for d in reversed(piani):
+        linea(d)
+    vasetto = f"M{ax - 10},{P - 12}H{ax + 10}L{ax + 8},{P}H{ax - 8}Z"
+    tinta(vasetto, ROSSO, 2, 2)
+    linea(vasetto)
+    for x, y, col in ((ax - 5, 196, ROSSO), (ax + 8, 210, ORO), (ax - 12, 224, ORO), (ax + 3, 232, ROSSO), (ax + 18, 244, CREMA_02), (ax - 20, 246, ROSSO)):
+        tinte.append(f'<circle cx="{x}" cy="{y}" r="3" fill="{col}"/>')
+    stella_cima = stella5(ax, cima - 5, 8.5, fill=ORO)
+    # abete piccolo a destra
+    ax2 = 520
+    for k in range(3):
+        ty = 214 + k * 15
+        d = f"M{ax2},{ty}L{ax2 + 11 + k * 6},{ty + 24}Q{ax2},{ty + 19} {ax2 - 11 - k * 6},{ty + 24}Z"
+        tinta(d, VERDE_CHIARO, 2, 2)
+        linea(d, 1.7)
+    linea(f"M{ax2},{P - 6}V{P}", 2.2)
+    # terra e cumuli di neve
+    linea(f"M18,{P}H550", 2.2)
+    for x0, x1 in ((84, 118), (392, 432), (486, 506)):
+        tinte.append(f'<path d="M{x0},{P}Q{(x0 + x1) / 2},{P - 12} {x1},{P}Z" fill="#FFFFFF"/>')
+    # neve che cade
+    neve = [(34, 60), (92, 118), (30, 196), (104, 150), (222, 150), (236, 196), (410, 150), (424, 208), (498, 150), (540, 108),
+            (536, 190), (548, 40), (26, 24), (220, 232), (350, 168), (88, 216), (508, 196)]
+    s = f'<rect width="{w}" height="{h}" fill="{VERDE_02}"/>'
+    for x, y in neve:
+        s += f'<circle cx="{x}" cy="{y}" r="2" fill="{CREMA_02}" opacity=".85"/>'
+    s += "".join(tinte) + "".join(linee) + stella_cima
+    testo = f'<div style="position:absolute;left:0;top:30px;width:{w}px;text-align:center;white-space:nowrap;">'
+    testo += '<div style="font-size:33px;line-height:39px;font-weight:800;letter-spacing:-0.8px;color:#FFFFFF;">Forse è già successo.</div>'
+    testo += f'<div style="font-size:45px;line-height:52px;font-weight:900;letter-spacing:-1.8px;color:{MENTA};">E non te l’ha detto.</div>'
+    testo += "</div>"
+    scatta(nome, w, h, svg(w, h, s) + testo, jpg=True)
+
+
+def festone_02():
+    """In cima alla card della 02: un filo di bandierine (su bianco), a tinte piene."""
+    w, h = 598, 104
+    seg = [((-10, 2), (150, 56), (299, 10)), ((299, 10), (448, 56), (608, 2))]
+    tinte_b = [ROSSO, "#1E7B5C", ORO, NOTTE]
+    s = ""
+    i = 0
+    for p0, p1, p2 in seg:
+        n = 9
+        for k in range(n):
+            xa, ya, _ = bez(p0, p1, p2, (k + 0.14) / n)
+            xb, yb, _ = bez(p0, p1, p2, (k + 0.86) / n)
+            mx, my = (xa + xb) / 2, (ya + yb) / 2
+            col = tinte_b[i % 4]
+            s += f'<path d="M{f(xa)},{f(ya)}L{f(xb)},{f(yb)}L{f(mx)},{f(my + 30)}Z" fill="{col}"/>'
+            punto = NOTTE if col == ORO else "#FFFFFF"
+            s += f'<circle cx="{f(mx)}" cy="{f(my + 9)}" r="2.2" fill="{punto}"/>'
+            i += 1
+        s += f'<path d="M{p0[0]},{p0[1]}Q{p1[0]},{p1[1]} {p2[0]},{p2[1]}" stroke="#C58A1E" stroke-width="1.8" fill="none" stroke-linecap="round"/>'
+    s += stella5(299, 12, 9, fill=ORO)
+    scatta("festone_02", w, h, svg(w, h, s), colori=64)
+
+
+def divisore_02():
+    """Divisore della 02: un rametto di agrifoglio piatto tra due file di puntini (su bianco)."""
+    w, h = 518, 50
+    s = '<path d="M40,25H214M304,25H478" stroke="#1E7B5C" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="1 8"/>'
+    for rot in (-158, -22):
+        s += (f'<g transform="translate(259 27) rotate({rot})"><path d="M0,0C5,-6 8,-9 10,-5C12,-11 17,-12 18,-6C21,-11 26,-10 27,-5C29,-7 32,-4 34,0'
+              f'C32,4 29,7 27,5C26,10 21,11 18,6C17,12 12,11 10,5C8,9 5,6 0,0Z" fill="#1E7B5C"/><path d="M3,0H31" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="1.1" stroke-linecap="round"/></g>')
+    for ox, oy in ((-5, 2), (5, 2), (0, -5)):
+        s += f'<circle cx="{259 + ox}" cy="{27 + oy}" r="4.6" fill="{ROSSO}"/>'
+    scatta("divisore_02", w, h, svg(w, h, s), colori=64)
+
+
+def fondo_02():
+    """In fondo alla card della 02: lanterne accese e abeti sulla neve, a tinte piene con la linea blu notte."""
+    w, h = 598, 150
+    rng = random.Random(6)
+    s = f'<rect width="{w}" height="{h}" fill="#FFFFFF"/>'
+    for _ in range(46):
+        s += f'<circle cx="{f(rng.uniform(0, w))}" cy="{f(rng.uniform(4, 96))}" r="{rng.choice([1.6, 2.0, 2.6])}" fill="#C9DCF3"/>'
+    s += '<path d="M-10,128Q150,100 300,122T610,112V160H-10Z" fill="#EAF1FA"/>'
+    P = 128
+
+    def abete_p(x, base, hh):
+        o = ""
+        for k in range(3):
+            ty = base - hh + k * hh * 0.24
+            mezzo = hh * (0.20 + k * 0.10)
+            o += (f'<path d="M{f(x)},{f(ty)}L{f(x + mezzo)},{f(ty + hh * 0.42)}Q{f(x)},{f(ty + hh * 0.34)} {f(x - mezzo)},{f(ty + hh * 0.42)}Z" '
+                  f'fill="#1E7B5C" stroke="{NOTTE}" stroke-width="1.6" stroke-linejoin="round"/>')
+        return f'<path d="M{f(x)},{f(base - hh * 0.1)}V{f(base)}" stroke="{NOTTE}" stroke-width="2.2" stroke-linecap="round"/>' + o
+
+    def lanterna(x, base, k=1.0, colore=ROSSO):
+        lw, lh = 22 * k, 30 * k
+        o = f'<path d="M{f(x - lw / 2 - 2)},{f(base)}H{f(x + lw / 2 + 2)}" stroke="{NOTTE}" stroke-width="2.4" stroke-linecap="round"/>'
+        o += f'<rect x="{f(x - lw / 2)}" y="{f(base - lh)}" width="{f(lw)}" height="{f(lh)}" rx="2" fill="{CREMA_02}" stroke="{NOTTE}" stroke-width="1.6"/>'
+        o += f'<path d="M{f(x - lw / 2 - 2)},{f(base - lh)}L{f(x)},{f(base - lh - 10 * k)}L{f(x + lw / 2 + 2)},{f(base - lh)}Z" fill="{colore}" stroke="{NOTTE}" stroke-width="1.6" stroke-linejoin="round"/>'
+        o += f'<path d="M{f(x - 5 * k)},{f(base - lh - 9 * k)}A{f(5 * k)},{f(6 * k)} 0 0 1 {f(x + 5 * k)},{f(base - lh - 9 * k)}" fill="none" stroke="{NOTTE}" stroke-width="1.6"/>'
+        o += f'<path d="M{f(x)},{f(base - lh * 0.80)}q{f(6 * k)},{f(8 * k)} 0,{f(14 * k)}q{f(-6 * k)},{f(-6 * k)} 0,{f(-14 * k)}Z" fill="#F59E3B"/>'
+        o += f'<rect x="{f(x - 3 * k)}" y="{f(base - lh * 0.34)}" width="{f(6 * k)}" height="{f(lh * 0.34 - 2)}" fill="{ORO}"/>'
+        return o
+
+    for x, b, hh in ((40, P + 4, 58), (150, P - 6, 44), (236, P - 2, 66), (372, P - 2, 54), (452, P - 8, 40), (560, P - 4, 62)):
+        s += abete_p(x, b, hh)
+    s += lanterna(98, P + 4, 1.0) + lanterna(304, P + 6, 1.25, "#1E7B5C") + lanterna(336, P + 8, 0.8) + lanterna(506, P + 2, 1.05)
+    s += '<path d="M-10,142Q160,124 320,140T610,132V160H-10Z" fill="#F4F8FC"/>'
+    scatta("fondo_02", w, h, svg(w, h, s), jpg=True)
+
+
+def icone_02():
+    """Le quattro icone della card «Quello che smette di fare» (email 02): linea crema, sfondo trasparente."""
+    w = h = 44
+    st = f'stroke="{CREMA_02}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"'
+    # le scale con il corrimano
+    scatta("icona_scale", w, h, svg(w, h, f'<path d="M6,37H15V29H24V21H33V13H39" {st}/><path d="M8,24L34,3M8,24V30M34,3V9" {st}/>'))
+    # l'autobus
+    scatta("icona_autobus", w, h, svg(w, h, f'<rect x="6" y="9" width="32" height="22" rx="5" {st}/><path d="M6,21H38M17,9V21M27,9V21" {st}/>'
+                                             f'<circle cx="14" cy="34" r="3.2" fill="{CREMA_02}"/><circle cx="30" cy="34" r="3.2" fill="{CREMA_02}"/>'))
+    # il buio: la luna e una stella
+    scatta("icona_buio", w, h, svg(w, h, '<mask id="spi"><rect width="44" height="44" fill="#FFFFFF"/><circle cx="28" cy="17" r="12" fill="#000000"/></mask>'
+                                          f'<circle cx="20" cy="23" r="14" fill="{CREMA_02}" mask="url(#spi)"/>' + stella(33, 13, 6, ORO, 1.0) + stella(36, 30, 3.4, CREMA_02, 1.0)))
+    # la pioggia (le scuse per non uscire)
+    scatta("icona_pioggia", w, h, svg(w, h, f'<path d="M13,25H31A7,7 0 0 0 31,11A10,10 0 0 0 12,12A6.5,6.5 0 0 0 13,25Z" {st}/><path d="M15,31L13,36M22,31L20,36M29,31L27,36" {st}/>'))
+    # il bastone
+    scatta("icona_bastone", w, h, svg(w, h, f'<path d="M27,39V14A7.5,7.5 0 0 0 12,14V19" stroke="{CREMA_02}" stroke-width="3.6" stroke-linecap="round" fill="none"/>'
+                                             f'<path d="M24,39H30" stroke="{CREMA_02}" stroke-width="3" stroke-linecap="round"/>'))
+
+
+def scene_02():
+    """Le tre icone della card «Immagina di rivederla» (email 02): linea verde abete, sfondo trasparente."""
+    w = h = 30
+    st = 'stroke="#14664A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"'
+    # la borsa della spesa
+    scatta("icona_borsa", w, h, svg(w, h, f'<path d="M6,11H24L22,26H8Z" {st}/><path d="M11,14V9A4,4 0 0 1 19,9V14" {st}/>'))
+    # i gradini di casa
+    scatta("icona_gradini", w, h, svg(w, h, f'<path d="M3,26H10V20H16V14H22V8H27" {st}/>'))
+    # le strisce per attraversare
+    scatta("icona_strisce", w, h, svg(w, h, f'<path d="M4,7H26M4,23H26" {st}/><path d="M8,12V18M13,12V18M18,12V18M23,12V18" stroke="#14664A" stroke-width="2.8" stroke-linecap="round"/>'))
+
+
 TUTTE = {"festone_alto": festone_alto, "testata_00": testata, "testata_00_v2": testata_v2, "regalo": regalo, "agrifoglio": rametto,
          "divisore": divisore, "luminarie": luminarie, "bosco": bosco,
          "stellina_01": stellina_01,
          "testata_01": lambda: salotto_01("testata_01"), "testata_01_v2": salotto_01, "festone_01": festone_01, "divisore_01": divisore_01,
-         "paese_01": paese_01}
+         "paese_01": paese_01,
+         "testata_02": lambda: porta_02("testata_02"), "testata_02_v2": porta_02, "festone_02": festone_02, "divisore_02": divisore_02,
+         "fondo_02": fondo_02, "icone_02": icone_02, "scene_02": scene_02}
 
 if __name__ == "__main__":
     filtro = sys.argv[1] if len(sys.argv) > 1 else ""
