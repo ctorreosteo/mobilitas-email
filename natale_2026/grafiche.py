@@ -1,0 +1,774 @@
+#!/usr/bin/env python3
+"""Disegna le illustrazioni natalizie delle email Natale 2026 e le salva in img/.
+
+Uso:  python3 grafiche.py            (tutte)
+      python3 grafiche.py testata    (solo quelle il cui nome contiene "testata")
+
+Ogni illustrazione è un disegno vettoriale (SVG) fotografato con Chrome a doppia
+risoluzione. I colori sono quelli del brand (blu notte, verde menta) più i colori
+del Natale (abete, rosso, oro). Niente nero: il nero è il colore del Black Friday.
+"""
+import math
+import os
+import random
+import subprocess
+import sys
+import tempfile
+
+from PIL import Image
+
+QUI = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(QUI, "img")
+CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+
+MENTA = "#72FA93"
+ORO = "#F2C66D"
+ROSSO = "#D8343B"
+NOTTE = "#002552"
+
+DEFS = """
+<defs>
+  <radialGradient id="b-menta" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#D9FFE3"/><stop offset=".35" stop-color="#72FA93"/><stop offset="1" stop-color="#138A4C"/></radialGradient>
+  <radialGradient id="b-rosso" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#FF9A9A"/><stop offset=".35" stop-color="#E23A41"/><stop offset="1" stop-color="#8E1219"/></radialGradient>
+  <radialGradient id="b-oro" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#FFF6D6"/><stop offset=".35" stop-color="#F6CB6B"/><stop offset="1" stop-color="#B97A12"/></radialGradient>
+  <radialGradient id="b-perla" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#EEF3FA"/><stop offset="1" stop-color="#9FB3CF"/></radialGradient>
+  <radialGradient id="b-notte" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#7FA6E0"/><stop offset=".35" stop-color="#1D4C93"/><stop offset="1" stop-color="#002552"/></radialGradient>
+  <linearGradient id="g-oro" x1="0" x2="1"><stop offset="0" stop-color="#FCE7A8"/><stop offset=".5" stop-color="#F2C66D"/><stop offset="1" stop-color="#C58A1E"/></linearGradient>
+  <linearGradient id="g-oro-v" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FCE7A8"/><stop offset="1" stop-color="#D49A2A"/></linearGradient>
+  <linearGradient id="g-fiocco" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#F0565C"/><stop offset=".55" stop-color="#D8343B"/><stop offset="1" stop-color="#A51D24"/></linearGradient>
+  <linearGradient id="g-fiocco-s" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#A51D24"/><stop offset="1" stop-color="#7C1118"/></linearGradient>
+  <linearGradient id="g-abete" x1="0" x2="1"><stop offset="0" stop-color="#2C9A68"/><stop offset=".5" stop-color="#14664A"/><stop offset="1" stop-color="#0A3A2E"/></linearGradient>
+  <linearGradient id="g-abete-notte" x1="0" x2="1"><stop offset="0" stop-color="#1E7B5C"/><stop offset=".5" stop-color="#0F4E44"/><stop offset="1" stop-color="#0A3A38"/></linearGradient>
+  <linearGradient id="g-abete-lontano" x1="0" x2="1"><stop offset="0" stop-color="#1B4B7A"/><stop offset="1" stop-color="#0A2750"/></linearGradient>
+  <linearGradient id="g-neve" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C9DCF3"/></linearGradient>
+  <filter id="sfoca2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2"/></filter>
+  <filter id="sfoca4" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="4"/></filter>
+  <filter id="sfoca8" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="8"/></filter>
+  <filter id="sfoca30" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="30"/></filter>
+  <filter id="ombra" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#002552" flood-opacity=".28"/></filter>
+</defs>
+"""
+
+
+# ---------------------------------------------------------------- mattoni
+
+def f(v):
+    return f"{v:.1f}"
+
+
+def bez(p0, p1, p2, t):
+    """Punto e direzione su una curva quadratica."""
+    x = (1 - t) ** 2 * p0[0] + 2 * (1 - t) * t * p1[0] + t ** 2 * p2[0]
+    y = (1 - t) ** 2 * p0[1] + 2 * (1 - t) * t * p1[1] + t ** 2 * p2[1]
+    dx = 2 * (1 - t) * (p1[0] - p0[0]) + 2 * t * (p2[0] - p1[0])
+    dy = 2 * (1 - t) * (p1[1] - p0[1]) + 2 * t * (p2[1] - p1[1])
+    return x, y, math.atan2(dy, dx)
+
+
+def punti_curva(segmenti, passo=2.0):
+    pts = []
+    for p0, p1, p2 in segmenti:
+        lung = math.dist(p0, p1) + math.dist(p1, p2)
+        n = max(2, int(lung / passo))
+        for i in range(n):
+            pts.append(bez(p0, p1, p2, i / n))
+    return pts
+
+
+def ghirlanda(segmenti, rng, spessore=1.0, luci=True, bacche=True, neve=False, passo_luci=34):
+    """Festone di abete: migliaia di aghi a strati, luci calde, bacche rosse."""
+    pts = punti_curva(segmenti, 1.6)
+    out = []
+    strati = [
+        ("#0B3B2C", 3.0, (15, 25), 1.00),
+        ("#0C4633", 2.6, (13, 23), 1.00),
+        ("#156B4A", 2.2, (11, 21), 0.85),
+        ("#1F8C5D", 1.8, (9, 18), 0.55),
+        ("#49C285", 1.3, (7, 14), 0.22),
+    ]
+    for colore, larg, (l0, l1), prob in strati:
+        d = []
+        for x, y, a in pts:
+            for lato in (-1, 1):
+                if rng.random() > prob:
+                    continue
+                verso = a if rng.random() > 0.22 else a + math.pi
+                ang = verso + lato * rng.uniform(0.30, 1.20)
+                lung = rng.uniform(l0, l1) * spessore
+                sx = x + rng.uniform(-3, 3) * spessore
+                sy = y + rng.uniform(-3, 3) * spessore
+                d.append(f"M{f(sx)},{f(sy)}L{f(sx + lung * math.cos(ang))},{f(sy + lung * math.sin(ang))}")
+        out.append(f'<path d="{"".join(d)}" stroke="{colore}" stroke-width="{larg * spessore:.2f}" stroke-linecap="round" fill="none"/>')
+    if neve:
+        d = []
+        for x, y, a in pts[::3]:
+            if rng.random() < 0.5:
+                ang = -math.pi / 2 + rng.uniform(-0.9, 0.9)
+                lung = rng.uniform(5, 13) * spessore
+                sx, sy = x + rng.uniform(-6, 6), y - rng.uniform(2, 9) * spessore
+                d.append(f"M{f(sx)},{f(sy)}L{f(sx + lung * math.cos(ang))},{f(sy + lung * math.sin(ang))}")
+        out.append(f'<path d="{"".join(d)}" stroke="#FFFFFF" stroke-opacity=".85" stroke-width="{2.2 * spessore:.2f}" stroke-linecap="round" fill="none"/>')
+    lung_tot = 0
+    prossima_luce, prossima_bacca = passo_luci * 0.5, passo_luci * 1.1
+    prec = pts[0]
+    for x, y, a in pts:
+        lung_tot += math.dist((x, y), prec[:2])
+        prec = (x, y, a)
+        if bacche and lung_tot >= prossima_bacca:
+            prossima_bacca += passo_luci * rng.uniform(1.7, 2.5)
+            bx, by = x + rng.uniform(-4, 4), y + rng.uniform(2, 8) * spessore
+            for ox, oy in ((0, 0), (5.5, 2.5), (1.5, 6)):
+                out.append(f'<circle cx="{f(bx + ox)}" cy="{f(by + oy)}" r="3.4" fill="url(#b-rosso)"/>')
+        if luci and lung_tot >= prossima_luce:
+            prossima_luce += passo_luci * rng.uniform(0.8, 1.2)
+            lx, ly = x + rng.uniform(-5, 5), y + rng.uniform(-7, 7) * spessore
+            out.append(f'<circle cx="{f(lx)}" cy="{f(ly)}" r="10" fill="#FFD36B" opacity=".55" filter="url(#sfoca4)"/>')
+            out.append(f'<circle cx="{f(lx)}" cy="{f(ly)}" r="3.3" fill="#FFE9A9"/><circle cx="{f(lx - 0.8)}" cy="{f(ly - 0.8)}" r="1.3" fill="#FFFFFF"/>')
+    return "".join(out)
+
+
+def pallina(cx, cy, r, colore, filo_da=None, alone=False):
+    """Pallina di Natale con cappuccio dorato, riflesso e filo."""
+    out = []
+    if filo_da is not None:
+        out.append(f'<line x1="{f(cx)}" y1="{f(filo_da)}" x2="{f(cx)}" y2="{f(cy - r - 6)}" stroke="#D9A93F" stroke-width="1.1"/>')
+    if alone:
+        out.append(f'<circle cx="{f(cx)}" cy="{f(cy)}" r="{f(r * 1.25)}" fill="{alone}" opacity=".45" filter="url(#sfoca8)"/>')
+    cw = r * 0.46
+    out.append(f'<circle cx="{f(cx)}" cy="{f(cy - r - 5.5)}" r="{f(cw * 0.42)}" fill="none" stroke="#D9A93F" stroke-width="1.3"/>')
+    out.append(f'<rect x="{f(cx - cw / 2)}" y="{f(cy - r - 4)}" width="{f(cw)}" height="{f(r * 0.30 + 3)}" rx="1.6" fill="url(#g-oro)"/>')
+    out.append(f'<circle cx="{f(cx)}" cy="{f(cy)}" r="{f(r)}" fill="url(#b-{colore})"/>')
+    # fascia decorata
+    out.append(f'<path d="M{f(cx - r * 0.96)},{f(cy + r * 0.10)}Q{f(cx)},{f(cy + r * 0.52)} {f(cx + r * 0.96)},{f(cy + r * 0.10)}" stroke="#FFFFFF" stroke-opacity=".38" stroke-width="{f(max(1, r * 0.09))}" fill="none"/>')
+    out.append(f'<path d="M{f(cx - r * 0.90)},{f(cy + r * 0.36)}Q{f(cx)},{f(cy + r * 0.80)} {f(cx + r * 0.90)},{f(cy + r * 0.36)}" stroke="#FFFFFF" stroke-opacity=".22" stroke-width="{f(max(1, r * 0.07))}" fill="none"/>')
+    out.append(f'<ellipse cx="{f(cx - r * 0.36)}" cy="{f(cy - r * 0.42)}" rx="{f(r * 0.26)}" ry="{f(r * 0.15)}" transform="rotate(-32 {f(cx - r * 0.36)} {f(cy - r * 0.42)})" fill="#FFFFFF" opacity=".85"/>')
+    out.append(f'<circle cx="{f(cx + r * 0.42)}" cy="{f(cy + r * 0.46)}" r="{f(r * 0.10)}" fill="#FFFFFF" opacity=".35"/>')
+    return "".join(out)
+
+
+def stella(cx, cy, r, colore="#FFFFFF", op=1.0):
+    """Scintilla a quattro punte."""
+    k = r * 0.16
+    return (f'<path d="M{f(cx)},{f(cy - r)}Q{f(cx + k)},{f(cy - k)} {f(cx + r)},{f(cy)}Q{f(cx + k)},{f(cy + k)} {f(cx)},{f(cy + r)}'
+            f'Q{f(cx - k)},{f(cy + k)} {f(cx - r)},{f(cy)}Q{f(cx - k)},{f(cy - k)} {f(cx)},{f(cy - r)}Z" fill="{colore}" opacity="{op}"/>')
+
+
+def stella5(cx, cy, r, fill="url(#g-oro-v)"):
+    pts = []
+    for i in range(10):
+        rr = r if i % 2 == 0 else r * 0.45
+        a = -math.pi / 2 + i * math.pi / 5
+        pts.append(f"{f(cx + rr * math.cos(a))},{f(cy + rr * math.sin(a))}")
+    return f'<polygon points="{" ".join(pts)}" fill="{fill}" stroke="#E0A93A" stroke-width=".6" stroke-linejoin="round"/>'
+
+
+def fiocco_neve(cx, cy, r, colore="#FFFFFF", op=0.8, larg=1.2):
+    d = []
+    for i in range(6):
+        a = i * math.pi / 3
+        ex, ey = cx + r * math.cos(a), cy + r * math.sin(a)
+        d.append(f"M{f(cx)},{f(cy)}L{f(ex)},{f(ey)}")
+        for t in (0.55, 0.8):
+            px, py = cx + r * t * math.cos(a), cy + r * t * math.sin(a)
+            for s in (-1, 1):
+                b = a + s * math.pi / 3.2
+                l = r * 0.26
+                d.append(f"M{f(px)},{f(py)}L{f(px + l * math.cos(b))},{f(py + l * math.sin(b))}")
+    return f'<path d="{"".join(d)}" stroke="{colore}" stroke-opacity="{op}" stroke-width="{larg}" stroke-linecap="round" fill="none"/>'
+
+
+def fiocco(cx, cy, s=1.0, oro=False):
+    """Fiocco di nastro (rosso, oppure oro)."""
+    a, b = ("url(#g-oro)", "#B97A12") if oro else ("url(#g-fiocco)", "url(#g-fiocco-s)")
+    nodo = "#E0A93A" if oro else "#C0272E"
+    g = f'<g transform="translate({f(cx)} {f(cy)}) scale({s})" filter="url(#ombra)">'
+    for m in (1, -1):
+        g += f'<g transform="scale({m} 1)">'
+        g += f'<path d="M-2,3C-9,14 -15,27 -19,41L-10,36L-5,43C-2,29 0,16 3,5Z" fill="{b}"/>'
+        g += f'<path d="M-2,3C-9,14 -15,27 -19,41L-12,37C-9,26 -5,14 1,4Z" fill="{a}"/>'
+        g += f'<path d="M0,0C-9,-19 -39,-25 -43,-6C-45,10 -16,11 0,0Z" fill="{a}"/>'
+        g += f'<path d="M0,0C-12,-8 -29,-11 -34,-4C-30,4 -13,5 0,0Z" fill="{b}"/>'
+        g += '<path d="M-6,-8C-17,-17 -31,-18 -38,-10" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1.6" fill="none" stroke-linecap="round"/>'
+        g += "</g>"
+    g += f'<rect x="-7" y="-7" width="14" height="14" rx="4.5" fill="{nodo}"/>'
+    g += '<rect x="-5" y="-6" width="4" height="12" rx="2" fill="#FFFFFF" opacity=".25"/>'
+    return g + "</g>"
+
+
+def abete(x, base, h, w, piani=4, grad="g-abete", neve=True, luci=None, rng=None, punta=False):
+    """Abete a piani, con la neve sui rami."""
+    out = [f'<rect x="{f(x - w * 0.045)}" y="{f(base - h * 0.12)}" width="{f(w * 0.09)}" height="{f(h * 0.13)}" fill="#4A2F1E"/>']
+    cima, fondo = base - h, base - h * 0.08
+    passo = (fondo - cima) / (piani + 0.9)
+    alt = passo * 1.9
+    piani_xy = []
+    for i in reversed(range(piani)):
+        ty = cima + i * passo
+        by = ty + alt
+        mezzo = w / 2 * (0.42 + 0.58 * (i + 1) / piani)
+        piani_xy.append((ty, by, mezzo))
+        out.append(f'<path d="M{f(x)},{f(ty)}Q{f(x + mezzo * 0.42)},{f(ty + alt * 0.62)} {f(x + mezzo)},{f(by)}'
+                   f'Q{f(x + mezzo * 0.5)},{f(by - alt * 0.10)} {f(x)},{f(by - alt * 0.04)}'
+                   f'Q{f(x - mezzo * 0.5)},{f(by - alt * 0.10)} {f(x - mezzo)},{f(by)}'
+                   f'Q{f(x - mezzo * 0.42)},{f(ty + alt * 0.62)} {f(x)},{f(ty)}Z" fill="url(#{grad})"/>')
+        if neve:
+            out.append(f'<path d="M{f(x)},{f(ty)}Q{f(x + mezzo * 0.30)},{f(ty + alt * 0.44)} {f(x + mezzo * 0.62)},{f(ty + alt * 0.74)}'
+                       f'Q{f(x + mezzo * 0.40)},{f(ty + alt * 0.58)} {f(x + mezzo * 0.20)},{f(ty + alt * 0.70)}'
+                       f'Q{f(x)},{f(ty + alt * 0.52)} {f(x - mezzo * 0.22)},{f(ty + alt * 0.72)}'
+                       f'Q{f(x - mezzo * 0.44)},{f(ty + alt * 0.56)} {f(x - mezzo * 0.66)},{f(ty + alt * 0.78)}'
+                       f'Q{f(x - mezzo * 0.32)},{f(ty + alt * 0.44)} {f(x)},{f(ty)}Z" fill="url(#g-neve)" opacity=".96"/>')
+    if luci and rng:
+        for ty, by, mezzo in piani_xy:
+            for _ in range(luci):
+                t = rng.uniform(0.55, 0.95)
+                lx = x + rng.uniform(-1, 1) * mezzo * t * 0.85
+                ly = ty + alt * t
+                col = rng.choice(["#FFD36B", "#FFD36B", "#FF6B6B", MENTA, "#FFFFFF"])
+                out.append(f'<circle cx="{f(lx)}" cy="{f(ly)}" r="4.5" fill="{col}" opacity=".6" filter="url(#sfoca2)"/><circle cx="{f(lx)}" cy="{f(ly)}" r="1.7" fill="{col}"/>')
+    if punta:
+        out.append(f'<circle cx="{f(x)}" cy="{f(cima - 3)}" r="11" fill="#FFD36B" opacity=".6" filter="url(#sfoca4)"/>')
+        out.append(stella5(x, cima - 3, max(6, w * 0.085)))
+    return "".join(out)
+
+
+def casa(x, base, w, h, tetto, muro="#213C72", finestre=2, camino=True):
+    """Casetta con le finestre accese e la neve sul tetto."""
+    out = []
+    out.append(f'<ellipse cx="{f(x + w / 2)}" cy="{f(base + 4)}" rx="{f(w * 0.95)}" ry="{f(h * 0.34)}" fill="#FFC95C" opacity=".38" filter="url(#sfoca8)"/>')
+    if camino:
+        out.append(f'<rect x="{f(x + w * 0.68)}" y="{f(base - h - tetto * 0.92)}" width="{f(w * 0.13)}" height="{f(tetto * 0.8)}" fill="#16294F"/>')
+        out.append(f'<rect x="{f(x + w * 0.66)}" y="{f(base - h - tetto * 0.98)}" width="{f(w * 0.17)}" height="{f(tetto * 0.16)}" rx="2" fill="#FFFFFF"/>')
+        sx, sy = x + w * 0.745, base - h - tetto
+        out.append(f'<path d="M{f(sx)},{f(sy)}c-7,-9 8,-13 1,-23c-6,-9 7,-13 2,-23" stroke="#FFFFFF" stroke-opacity=".30" stroke-width="4.5" stroke-linecap="round" fill="none" filter="url(#sfoca2)"/>')
+    out.append(f'<rect x="{f(x)}" y="{f(base - h)}" width="{f(w)}" height="{f(h + 2)}" fill="{muro}"/>')
+    out.append(f'<rect x="{f(x)}" y="{f(base - h)}" width="{f(w)}" height="{f(h * 0.16)}" fill="#0B1E44" opacity=".5"/>')
+    # tetto innevato
+    out.append(f'<path d="M{f(x - w * 0.10)},{f(base - h + 2)}L{f(x + w / 2)},{f(base - h - tetto)}L{f(x + w * 1.10)},{f(base - h + 2)}Z" fill="#16294F"/>')
+    out.append(f'<path d="M{f(x - w * 0.13)},{f(base - h + 3)}Q{f(x + w * 0.2)},{f(base - h - tetto * 0.62)} {f(x + w / 2)},{f(base - h - tetto - 3)}'
+               f'Q{f(x + w * 0.8)},{f(base - h - tetto * 0.62)} {f(x + w * 1.13)},{f(base - h + 3)}'
+               f'Q{f(x + w * 1.02)},{f(base - h + 5)} {f(x + w * 0.96)},{f(base - h - 1)}'
+               f'Q{f(x + w * 0.75)},{f(base - h - tetto * 0.50)} {f(x + w / 2)},{f(base - h - tetto * 0.76)}'
+               f'Q{f(x + w * 0.25)},{f(base - h - tetto * 0.50)} {f(x + w * 0.04)},{f(base - h - 1)}'
+               f'Q{f(x - w * 0.02)},{f(base - h + 5)} {f(x - w * 0.13)},{f(base - h + 3)}Z" fill="url(#g-neve)"/>')
+    fw, fh = w * 0.20, h * 0.34
+    posti = [0.14, 0.66] if finestre == 2 else [0.12, 0.40, 0.68]
+    for p in posti:
+        fx, fy = x + w * p, base - h * 0.74
+        out.append(f'<rect x="{f(fx - 3)}" y="{f(fy - 3)}" width="{f(fw + 6)}" height="{f(fh + 6)}" fill="#FFC95C" opacity=".65" filter="url(#sfoca4)"/>')
+        out.append(f'<rect x="{f(fx)}" y="{f(fy)}" width="{f(fw)}" height="{f(fh)}" rx="1.5" fill="#FFD77E"/>')
+        out.append(f'<path d="M{f(fx + fw / 2)},{f(fy)}v{f(fh)}M{f(fx)},{f(fy + fh / 2)}h{f(fw)}" stroke="#7A4E12" stroke-width="1"/>')
+        out.append(f'<rect x="{f(fx - 1.5)}" y="{f(fy + fh)}" width="{f(fw + 3)}" height="2.4" rx="1.2" fill="#FFFFFF"/>')
+    if finestre == 2:
+        dw = w * 0.17
+        dx, dy = x + w * 0.415, base - h * 0.60
+        out.append(f'<rect x="{f(dx)}" y="{f(dy)}" width="{f(dw)}" height="{f(h * 0.62)}" rx="2" fill="#8E1F26"/>')
+        out.append(f'<circle cx="{f(dx + dw / 2)}" cy="{f(dy + h * 0.17)}" r="{f(dw * 0.30)}" fill="none" stroke="#2FA56F" stroke-width="2"/>')
+        out.append(f'<circle cx="{f(dx + dw / 2)}" cy="{f(dy + h * 0.17 + dw * 0.30)}" r="1.3" fill="#FF5A5A"/>')
+    return "".join(out)
+
+
+def agrifoglio_foglia(lung=34, colore="url(#g-abete)"):
+    k = lung / 32
+    d = ("M0,0C4,-6 7,-9 9,-5C11,-12 16,-13 17,-6C20,-12 25,-11 25,-5C27,-7 30,-4 32,0"
+         "C30,4 27,7 25,5C25,11 20,12 17,6C16,13 11,12 9,5C7,9 4,6 0,0Z")
+    return (f'<g transform="scale({k:.3f})"><path d="{d}" fill="{colore}"/>'
+            '<path d="M1,0L31,0" stroke="#0A3A2E" stroke-width="1" stroke-linecap="round" opacity=".7"/>'
+            '<path d="M9,0l3,-4M17,0l3,-4.5M9,0l3,4M17,0l3,4.5" stroke="#0A3A2E" stroke-width=".7" stroke-linecap="round" opacity=".5"/>'
+            '<path d="M4,-2C9,-6 16,-8 24,-6" stroke="#8FE5B4" stroke-opacity=".45" stroke-width="1" fill="none" stroke-linecap="round"/></g>')
+
+
+def agrifoglio(cx, cy, s=1.0, rot=0):
+    g = f'<g transform="translate({f(cx)} {f(cy)}) rotate({rot}) scale({s})">'
+    for ang in (-152, -28, -90):
+        g += f'<g transform="rotate({ang})">{agrifoglio_foglia(30 if ang != -90 else 24)}</g>'
+    for ox, oy in ((-4, 2), (4, 2.5), (0, -3.5)):
+        g += f'<circle cx="{ox}" cy="{oy}" r="4.6" fill="url(#b-rosso)"/><circle cx="{ox - 1.4}" cy="{oy - 1.6}" r="1.2" fill="#FFFFFF" opacity=".8"/>'
+    return g + "</g>"
+
+
+# ---------------------------------------------------------------- fotografia
+
+def scatta(nome, w, h, corpo, trasparente=True, jpg=False, colori=None):
+    """Fotografa il disegno (w×h punti) a doppia risoluzione e lo salva in img/."""
+    os.makedirs(OUT, exist_ok=True)
+    pagina = f"""<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Montserrat:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>html,body{{margin:0;padding:0;background:transparent;}}
+.tela{{position:relative;width:{w}px;height:{h}px;overflow:hidden;font-family:Montserrat,Arial,sans-serif;}}
+svg{{position:absolute;left:0;top:0;display:block;}}</style></head>
+<body><div class="tela">{corpo}</div></body></html>"""
+    with tempfile.TemporaryDirectory() as tmp:
+        src, png = os.path.join(tmp, "p.html"), os.path.join(tmp, "p.png")
+        with open(src, "w", encoding="utf-8") as fh:
+            fh.write(pagina)
+        subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=2",
+                        f"--window-size={max(w, 620)},{h + 40}", "--default-background-color=00000000",
+                        "--virtual-time-budget=6000", f"--screenshot={png}", "file://" + src],
+                       check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        im = Image.open(png).convert("RGBA").crop((0, 0, w * 2, h * 2))
+    if jpg:
+        dest = os.path.join(OUT, nome + ".jpg")
+        sfondo = Image.new("RGB", im.size, "#FFFFFF")
+        sfondo.paste(im, mask=im.split()[3])
+        sfondo.save(dest, quality=86, optimize=True, progressive=True)
+    else:
+        dest = os.path.join(OUT, nome + ".png")
+        if not trasparente:
+            im = im.convert("RGB")
+        if colori:
+            im = im.quantize(colors=colori, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.FLOYDSTEINBERG)
+        im.save(dest, optimize=True)
+    print(f"{os.path.relpath(dest, QUI):32s} {im.size[0]}x{im.size[1]}  {os.path.getsize(dest) / 1024:.0f} KB")
+
+
+def svg(w, h, dentro):
+    return f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">{DEFS}{dentro}</svg>'
+
+
+# ---------------------------------------------------------------- illustrazioni
+
+def festone_alto():
+    """Festone di abete in cima alla card, con fiocchi rossi e palline appese (su bianco)."""
+    w, h = 598, 150
+    rng = random.Random(7)
+    seg = [((-24, 0), (150, 104), (299, 8)), ((299, 8), (448, 104), (622, 0))]
+    s = ""
+    # palline (dietro al festone il filo, davanti la pallina)
+    appese = [(62, 96, 13, "oro"), (112, 118, 17, "rosso"), (168, 104, 12, "menta"), (226, 82, 10, "notte"),
+              (372, 82, 10, "notte"), (430, 104, 12, "oro"), (486, 118, 17, "menta"), (536, 96, 13, "rosso")]
+    curva = punti_curva(seg, 1.0)
+    for cx, cy, r, col in appese:
+        attacco = min(curva, key=lambda p: abs(p[0] - cx))[1]
+        s += pallina(cx, cy, r, col, filo_da=attacco)
+    s += ghirlanda(seg, rng, spessore=1.0, passo_luci=30)
+    s += fiocco(299, 20, 0.86)
+    s += fiocco(6, 14, 0.62)
+    s += fiocco(592, 14, 0.62)
+    scatta("festone_alto", w, h, svg(w, h, s), colori=255)
+
+
+# Il titolo dell'email 00, uguale nelle due versioni (con la storia e senza).
+TITOLO_00 = (("A Natale qualcuno", "bianco", 44), ("farà finta", "menta", 62), ("di stare bene.", "menta", 62))
+
+
+def testata(righe=TITOLO_00, nome="testata_00", corpo=66, alto=114, specchio=False):
+    """Notte di Natale: cielo, luminarie, montagne, paese innevato e il titolo.
+
+    righe = le righe del titolo, ognuna (testo, "bianco" oppure "menta") oppure (testo, colore, grandezza);
+    corpo = grandezza del carattere delle righe che non ne indicano una;
+    alto = distanza del titolo dal bordo in alto;
+    specchio = True gira la scena (luna e casa a sinistra, albero a destra): così ogni email ha la sua notte.
+    """
+    w, h = 568, 500
+    rng = random.Random(11)
+    s = ""
+    s += """<linearGradient id="cielo" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#002552"/><stop offset=".42" stop-color="#083A80"/><stop offset=".78" stop-color="#1557A8"/><stop offset="1" stop-color="#3B80CC"/></linearGradient>"""
+    s += f'<rect width="{w}" height="{h}" fill="url(#cielo)"/>'
+    # aurora
+    s += '<ellipse cx="150" cy="190" rx="190" ry="70" fill="#72FA93" opacity=".16" filter="url(#sfoca30)"/>'
+    s += '<ellipse cx="430" cy="150" rx="170" ry="60" fill="#38BDF8" opacity=".14" filter="url(#sfoca30)"/>'
+    s += '<ellipse cx="284" cy="330" rx="240" ry="60" fill="#72FA93" opacity=".12" filter="url(#sfoca30)"/>'
+    # stelle
+    for _ in range(90):
+        x, y = rng.uniform(0, w), rng.uniform(0, 330)
+        s += f'<circle cx="{f(x)}" cy="{f(y)}" r="{rng.choice([0.6, 0.8, 1.0, 1.3]):.1f}" fill="#FFFFFF" opacity="{rng.uniform(0.25, 0.9):.2f}"/>'
+    for x, y, r, col in [(44, 96, 7, "#FFFFFF"), (528, 118, 8, ORO), (92, 262, 5, ORO), (486, 268, 5, "#FFFFFF"),
+                         (300, 74, 5, "#FFFFFF"), (520, 210, 4, "#FFFFFF"), (30, 190, 4, "#FFFFFF")]:
+        s += stella(x, y, r, col, 0.95)
+    # luna
+    s += '<circle cx="486" cy="86" r="46" fill="#FFF3C9" opacity=".20" filter="url(#sfoca8)"/>'
+    s += '<circle cx="486" cy="86" r="24" fill="#FFF6DA"/><circle cx="478" cy="80" r="4.5" fill="#F0E2B4" opacity=".8"/><circle cx="494" cy="94" r="3" fill="#F0E2B4" opacity=".8"/><circle cx="492" cy="78" r="2" fill="#F0E2B4" opacity=".7"/>'
+
+    # montagne
+    s += '<path d="M-10,410L60,318L104,356L168,286L236,366L300,322L372,378L430,300L498,362L548,326L590,372L590,460L-10,460Z" fill="#0A2F6B"/>'
+    for cima in ["M60,318L84,338L70,336L60,348L50,336L38,346Z", "M168,286L196,320L180,314L168,330L156,316L140,322Z",
+                 "M430,300L456,330L442,326L430,342L418,328L402,336Z", "M300,322L318,342L306,340L300,350L292,340L280,346Z",
+                 "M548,326L566,346L556,344L548,354L540,344L530,348Z"]:
+        s += f'<path d="{cima}" fill="#DCE9F8" opacity=".92"/>'
+    # collina lontana
+    s += '<path d="M-10,404Q120,352 270,392T590,372L590,500L-10,500Z" fill="#5F86C2"/>'
+    for x, b, hh in [(28, 396, 34), (52, 390, 44), (214, 390, 30), (238, 392, 40), (352, 396, 30), (540, 380, 42), (560, 384, 30), (328, 398, 22)]:
+        s += abete(x, b, hh, hh * 0.56, piani=3, grad="g-abete-lontano", neve=False)
+    # casetta lontana a sinistra
+    s += casa(118, 388, 34, 20, 15, muro="#1B3567", finestre=2, camino=False)
+    # collina di mezzo
+    s += '<path d="M-10,440Q150,384 300,420T590,404L590,500L-10,500Z" fill="#A9C4E8"/>'
+    # casa principale
+    s += casa(372, 430, 74, 40, 30, finestre=2)
+    # albero decorato della piazza
+    s += abete(210, 446, 112, 70, piani=5, grad="g-abete-notte", neve=True, luci=3, rng=rng, punta=True)
+    # altri abeti
+    s += abete(292, 442, 52, 34, piani=4, grad="g-abete-notte")
+    s += abete(476, 444, 66, 42, piani=4, grad="g-abete-notte")
+    s += abete(516, 452, 44, 30, piani=3, grad="g-abete-notte")
+    s += abete(108, 456, 72, 46, piani=4, grad="g-abete-notte")
+    s += abete(60, 466, 46, 32, piani=3, grad="g-abete-notte")
+    # neve in primo piano
+    s += '<path d="M-10,470Q120,430 270,458T590,446L590,510L-10,510Z" fill="url(#g-neve)"/>'
+    s += '<path d="M-10,486Q160,462 330,484T590,474L590,510L-10,510Z" fill="#FFFFFF"/>'
+    s += abete(22, 500, 60, 40, piani=3, grad="g-abete-notte")
+    s += abete(548, 502, 54, 36, piani=3, grad="g-abete-notte")
+
+    # luminarie in alto
+    fili = [((-10, 4), (142, 78), (284, 10)), ((284, 10), (426, 78), (578, 4))]
+    for p0, p1, p2 in fili:
+        s += f'<path d="M{p0[0]},{p0[1]}Q{p1[0]},{p1[1]} {p2[0]},{p2[1]}" stroke="#4E6C9E" stroke-width="1.4" fill="none"/>'
+    colori = ["#FFD36B", "#FF6B6B", MENTA, "#FFFFFF", "#7CC8FF"]
+    i = 0
+    for p0, p1, p2 in fili:
+        for k in range(1, 10):
+            x, y, a = bez(p0, p1, p2, k / 10)
+            col = colori[i % len(colori)]
+            i += 1
+            s += f'<circle cx="{f(x)}" cy="{f(y + 9)}" r="13" fill="{col}" opacity=".55" filter="url(#sfoca4)"/>'
+            s += f'<rect x="{f(x - 2.2)}" y="{f(y - 0.5)}" width="4.4" height="4.6" rx="1" fill="#2B426E"/>'
+            s += f'<ellipse cx="{f(x)}" cy="{f(y + 9.5)}" rx="4.4" ry="6.2" fill="{col}"/><ellipse cx="{f(x - 1.3)}" cy="{f(y + 7.5)}" rx="1.2" ry="2.2" fill="#FFFFFF" opacity=".8"/>'
+    # neve che cade
+    for _ in range(46):
+        x, y, r = rng.uniform(0, w), rng.uniform(40, h - 30), rng.choice([1.4, 1.8, 2.2, 2.8, 3.4])
+        filtro = ' filter="url(#sfoca2)"' if r > 2.5 else ""
+        s += f'<circle cx="{f(x)}" cy="{f(y)}" r="{r}" fill="#FFFFFF" opacity="{rng.uniform(0.45, 0.95):.2f}"{filtro}/>'
+    for x, y, r in [(70, 150, 9), (508, 170, 8), (40, 300, 7), (536, 290, 7)]:
+        s += fiocco_neve(x, y, r, op=0.55, larg=1.1)
+
+    rilievo_b = "0 2px 0 #1B4E92, 0 4px 0 #0B3366, 0 6px 0 rgba(0,37,82,.6), 0 18px 32px rgba(0,37,82,.55)"
+    rilievo_v = "0 2px 0 #3FD86B, 0 4px 0 #23A653, 0 6px 0 rgba(0,37,82,.55), 0 0 42px rgba(114,250,147,.5), 0 18px 32px rgba(0,37,82,.5)"
+    testo = f'<div style="position:absolute;left:0;top:{alto}px;width:{w}px;text-align:center;">'
+    for riga, colore, *resto in righe:
+        corpo_riga = resto[0] if resto else corpo
+        stile = f"color:{MENTA};text-shadow:{rilievo_v};" if colore == "menta" else f"color:#FFFFFF;text-shadow:{rilievo_b};"
+        testo += (f'<div style="font-size:{corpo_riga}px;line-height:{corpo_riga + 1}px;font-weight:900;'
+                  f'letter-spacing:{-corpo_riga * 0.04:.1f}px;white-space:nowrap;{stile}">{riga}</div>')
+    testo += "</div>"
+    if specchio:
+        s = f'<g transform="translate({w} 0) scale(-1 1)">{s}</g>'
+    scatta(nome, w, h, svg(w, h, s) + testo, jpg=True)
+
+
+def regalo():
+    """Pacchetto regalo rosso con nastro e fiocco d'oro."""
+    w, h = 200, 190
+    s = ""
+    s += '<ellipse cx="100" cy="172" rx="62" ry="9" fill="#B98A2E" opacity=".28" filter="url(#sfoca4)"/>'
+    s += """<linearGradient id="scatola" x1="0" x2="1"><stop offset="0" stop-color="#EE4A50"/><stop offset=".6" stop-color="#D2303A"/><stop offset="1" stop-color="#A51D24"/></linearGradient>
+<linearGradient id="coperchio" x1="0" x2="1"><stop offset="0" stop-color="#F66066"/><stop offset=".6" stop-color="#DF3A42"/><stop offset="1" stop-color="#B3222A"/></linearGradient>"""
+    s += '<rect x="48" y="92" width="104" height="80" rx="7" fill="url(#scatola)"/>'
+    for x, y in [(62, 112), (78, 140), (64, 158), (128, 116), (140, 146), (122, 160), (86, 104), (136, 100)]:
+        s += stella(x, y, 4, "#FFFFFF", 0.28)
+    s += '<rect x="48" y="92" width="104" height="12" fill="#7C1118" opacity=".35"/>'
+    s += '<rect x="88" y="92" width="24" height="80" fill="url(#g-oro)"/>'
+    s += '<rect x="40" y="70" width="120" height="28" rx="7" fill="url(#coperchio)"/>'
+    s += '<rect x="86" y="70" width="28" height="28" fill="url(#g-oro)"/>'
+    s += '<rect x="44" y="73" width="112" height="3" rx="1.5" fill="#FFFFFF" opacity=".28"/>'
+    s += fiocco(100, 64, 1.05, oro=True)
+    for x, y, r, col in [(28, 60, 9, ORO), (172, 48, 7, ORO), (180, 112, 6, MENTA), (22, 124, 5, MENTA), (150, 22, 5, ORO), (50, 26, 4, ROSSO)]:
+        s += stella(x, y, r, col, 0.95)
+    scatta("regalo", w, h, svg(w, h, s), colori=255)
+
+
+def rametto():
+    """Rametto di agrifoglio per la firma."""
+    w, h = 96, 76
+    s = agrifoglio(48, 46, 1.25)
+    scatta("agrifoglio", w, h, svg(w, h, s), colori=128)
+
+
+def divisore():
+    """Rametti di abete con agrifoglio al centro: divisore tra le sezioni (su bianco)."""
+    w, h = 518, 60
+    rng = random.Random(3)
+    s = ""
+    s += ghirlanda([((96, 30), (160, 38), (236, 31))], rng, spessore=0.62, passo_luci=30, bacche=False)
+    s += ghirlanda([((422, 30), (358, 38), (282, 31))], rng, spessore=0.62, passo_luci=30, bacche=False)
+    s += '<path d="M20,31H84M434,31H498" stroke="#E0A93A" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="1 7"/>'
+    s += agrifoglio(259, 34, 1.0)
+    scatta("divisore", w, h, svg(w, h, s), colori=255)
+
+
+def luminarie():
+    """Filo di luci colorate per la card della domanda (su blu notte, sfondo trasparente)."""
+    w, h = 518, 74
+    s = ""
+    fili = [((-6, 2), (130, 62), (259, 6)), ((259, 6), (388, 62), (524, 2))]
+    colori = ["#FFD36B", "#FF6B6B", MENTA, "#FFFFFF", "#7CC8FF"]
+    i = 0
+    for p0, p1, p2 in fili:
+        s += f'<path d="M{p0[0]},{p0[1]}Q{p1[0]},{p1[1]} {p2[0]},{p2[1]}" stroke="#5C7BB0" stroke-width="1.4" fill="none"/>'
+    for p0, p1, p2 in fili:
+        for k in range(1, 9):
+            x, y, a = bez(p0, p1, p2, k / 9)
+            col = colori[i % len(colori)]
+            i += 1
+            s += f'<circle cx="{f(x)}" cy="{f(y + 9)}" r="12" fill="{col}" opacity=".5" filter="url(#sfoca4)"/>'
+            s += f'<rect x="{f(x - 2.2)}" y="{f(y - 0.5)}" width="4.4" height="4.6" rx="1" fill="#33507F"/>'
+            s += f'<ellipse cx="{f(x)}" cy="{f(y + 9.5)}" rx="4.4" ry="6.2" fill="{col}"/><ellipse cx="{f(x - 1.3)}" cy="{f(y + 7.5)}" rx="1.2" ry="2.2" fill="#FFFFFF" opacity=".8"/>'
+    scatta("luminarie", w, h, svg(w, h, s))
+
+
+def bosco():
+    """Bosco innevato in fondo alla card (su bianco)."""
+    w, h = 598, 170
+    rng = random.Random(5)
+    s = """<linearGradient id="cielo-b" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".75" stop-color="#DCE8F7"/><stop offset="1" stop-color="#CFE0F4"/></linearGradient>"""
+    s += f'<rect width="{w}" height="{h}" fill="url(#cielo-b)"/>'
+    for _ in range(60):
+        x, y, r = rng.uniform(0, w), rng.uniform(0, 120), rng.choice([1.4, 1.8, 2.3, 2.9])
+        s += f'<circle cx="{f(x)}" cy="{f(y)}" r="{r}" fill="#BCD0EA" opacity="{rng.uniform(0.5, 1):.2f}"/>'
+    for x, y, r in [(60, 34, 9), (300, 22, 8), (536, 40, 9), (182, 52, 6), (430, 58, 6)]:
+        s += fiocco_neve(x, y, r, colore="#9DB8DD", op=0.9, larg=1.2)
+    s += '<path d="M-10,128Q150,84 300,116T610,104L610,180L-10,180Z" fill="#E3EDF9"/>'
+    for x, b, hh in [(96, 116, 46), (150, 108, 62), (248, 118, 40), (352, 118, 50), (446, 110, 64), (506, 112, 44), (28, 124, 38), (574, 110, 42)]:
+        s += abete(x, b, hh, hh * 0.6, piani=3, grad="g-abete-lontano", neve=True)
+    s += casa(282, 122, 44, 24, 18, muro="#213C72", finestre=2)
+    s += '<path d="M-10,150Q140,112 300,140T610,128L610,180L-10,180Z" fill="#CFE0F4"/>'
+    s += abete(64, 160, 92, 58, piani=4, luci=2, rng=rng, punta=True)
+    s += abete(196, 158, 64, 42, piani=4)
+    s += abete(398, 160, 74, 48, piani=4)
+    s += abete(534, 162, 96, 60, piani=4, luci=2, rng=rng, punta=True)
+    s += abete(126, 170, 44, 30, piani=3)
+    s += abete(470, 172, 46, 30, piani=3)
+    s += '<path d="M-10,166Q160,142 320,162T610,152L610,180L-10,180Z" fill="#EEF4FB"/>'
+    scatta("bosco", w, h, svg(w, h, s), jpg=True)
+
+
+def testata_v2():
+    """Testata della versione senza storia: il titolo è la frase chiave dell'email."""
+    testata(TITOLO_00, nome="testata_00_v2", alto=114)
+
+
+def stellina_01():
+    """La stellina d'oro degli elenchi (email 01)."""
+    w = h = 26
+    s = '<circle cx="13" cy="13.5" r="9" fill="#FFD36B" opacity=".5" filter="url(#sfoca2)"/>' + stella5(13, 14, 10.5)
+    scatta("stellina", w, h, svg(w, h, s))
+
+
+# ---------------------------------------------------------------- email 01 (v2): il Natale in casa
+# Ogni email ha le sue illustrazioni. La 00 è la notte innevata fuori; la 01 è dentro casa:
+# il salotto con il camino, le stelle appese, il paese con le finestre accese.
+
+def calza(x, y, s=1.0, colore="url(#g-fiocco)"):
+    """Calza di Natale appesa."""
+    g = f'<g transform="translate({f(x)} {f(y)}) scale({s})">'
+    g += '<line x1="0" y1="-4" x2="0" y2="-13" stroke="#D9A93F" stroke-width="1.3"/>'
+    g += f'<path d="M-8,0H8V24Q8,29 13,32L20,36Q27,40 24,47Q21,53 12,52H-2Q-10,52 -9,42Z" fill="{colore}"/>'
+    g += '<path d="M12,52Q21,53 24,47Q26,42 21,38Q20,47 12,52Z" fill="#FFFFFF" opacity=".9"/>'
+    g += '<path d="M-9,42Q-10,52 -2,52Q-8,49 -9,42Z" fill="#FFFFFF" opacity=".55"/>'
+    g += '<rect x="-10" y="-5" width="20" height="11" rx="3.5" fill="#FFFFFF"/>'
+    g += '<rect x="-10" y="2" width="20" height="4" rx="2" fill="#C9DCF3" opacity=".7"/>'
+    return g + "</g>"
+
+
+def pacchetto(x, base, w, h, colore, nastro="url(#g-oro)"):
+    """Pacchetto regalo piccolo, da mettere sotto l'albero."""
+    out = f'<rect x="{f(x - w / 2)}" y="{f(base - h)}" width="{f(w)}" height="{f(h)}" rx="2.5" fill="{colore}"/>'
+    out += f'<rect x="{f(x - w / 2)}" y="{f(base - h)}" width="{f(w)}" height="{f(h * 0.2)}" fill="#FFFFFF" opacity=".16"/>'
+    out += f'<rect x="{f(x - w * 0.09)}" y="{f(base - h)}" width="{f(w * 0.18)}" height="{f(h)}" fill="{nastro}"/>'
+    out += fiocco(x, base - h - 1, w / 150)
+    return out
+
+
+def pendenti(w, lunghezze, rng, neve="#7FA6DC"):
+    """Stelle, fiocchi di neve e palline appesi a fili d'oro: disegno piatto, a tinte piene."""
+    out = ""
+    tipi = ["stella", "pallina", "fiocco"]
+    tinte = [ROSSO, "#1E7B5C", NOTTE, ROSSO]
+    for i, (x, lung) in enumerate(lunghezze):
+        tipo = tipi[i % 3]
+        out += f'<line x1="{f(x)}" y1="-2" x2="{f(x)}" y2="{f(lung)}" stroke="#D9A93F" stroke-width="1.2"/>'
+        if tipo == "stella":
+            r = rng.choice([9, 11, 12])
+            out += stella5(x, lung + r, r, fill=ORO)
+        elif tipo == "fiocco":
+            r = rng.choice([9, 11])
+            out += fiocco_neve(x, lung + r, r, colore=neve, op=1.0, larg=1.7)
+        else:
+            r = rng.choice([10, 12])
+            cy = lung + r + 5
+            out += f'<rect x="{f(x - 3)}" y="{f(lung)}" width="6" height="6" rx="1.5" fill="#D9A93F"/>'
+            out += f'<circle cx="{f(x)}" cy="{f(cy)}" r="{r}" fill="{tinte[(i // 3) % len(tinte)]}"/>'
+            out += (f'<path d="M{f(x - r * 0.55)},{f(cy - r * 0.2)}A{f(r * 0.62)},{f(r * 0.62)} 0 0 1 {f(x - r * 0.1)},{f(cy - r * 0.6)}" '
+                    'stroke="#FFFFFF" stroke-opacity=".75" stroke-width="1.8" stroke-linecap="round" fill="none"/>')
+    return out
+
+
+def festone_01():
+    """In cima alla card della 01: stelle, fiocchi di neve e palline appesi (su bianco)."""
+    w, h = 598, 132
+    rng = random.Random(21)
+    xs = [26 + i * 45.5 for i in range(13)]
+    lung = [(x, 22 + 58 * (abs(x - 299) / 299) ** 1.25 + rng.uniform(-7, 7)) for x in xs]
+    s = f'<rect x="0" y="0" width="598" height="4" fill="{ORO}"/>'
+    s += pendenti(w, lung, rng)
+    scatta("festone_01", w, h, svg(w, h, s), colori=255)
+
+
+def divisore_01():
+    """Divisore della 01: tre stelle d'oro tra due file di puntini (su bianco)."""
+    w, h = 518, 50
+    s = '<path d="M40,25H206M312,25H478" stroke="#E0A93A" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="1 8"/>'
+    for x, r in ((229, 8), (259, 13), (289, 8)):
+        s += f'<circle cx="{x}" cy="25" r="{r * 1.1}" fill="#FFD36B" opacity=".5" filter="url(#sfoca4)"/>' + stella5(x, 26, r)
+    s += stella(24, 25, 5, ROSSO, 0.9) + stella(494, 25, 5, ROSSO, 0.9)
+    scatta("divisore_01", w, h, svg(w, h, s), colori=255)
+
+
+def paese_01():
+    """In fondo alla card della 01: il paese innevato con le finestre accese (su bianco)."""
+    w, h = 598, 170
+    rng = random.Random(9)
+    s = """<linearGradient id="cielo-p" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".7" stop-color="#E2ECF8"/><stop offset="1" stop-color="#CFE0F4"/></linearGradient>"""
+    s += f'<rect width="{w}" height="{h}" fill="url(#cielo-p)"/>'
+    for _ in range(70):
+        x, y, r = rng.uniform(0, w), rng.uniform(0, 110), rng.choice([1.4, 1.8, 2.3, 2.9])
+        s += f'<circle cx="{f(x)}" cy="{f(y)}" r="{r}" fill="#BCD0EA" opacity="{rng.uniform(0.5, 1):.2f}"/>'
+    s += '<path d="M-10,126Q150,92 300,118T610,104L610,180L-10,180Z" fill="#E3EDF9"/>'
+    for x, b, hh in [(30, 120, 34), (206, 112, 30), (392, 116, 36), (572, 108, 32)]:
+        s += abete(x, b, hh, hh * 0.6, piani=3, grad="g-abete-lontano", neve=True)
+    # le case, da sinistra a destra, con colori e grandezze diverse
+    case = [(62, 140, 58, 34, 26, "#A8323A"), (150, 134, 46, 28, 20, "#213C72"), (232, 146, 70, 40, 30, "#1E6B50"),
+            (330, 136, 50, 30, 22, "#213C72"), (408, 148, 66, 38, 28, "#A8323A"), (500, 138, 52, 30, 22, "#1E6B50")]
+    for x, b, cw, ch, t, muro in case:
+        s += casa(x, b, cw, ch, t, muro=muro, finestre=2)
+    s += '<path d="M-10,152Q140,128 300,148T610,136L610,180L-10,180Z" fill="#D6E4F5"/>'
+    s += abete(22, 164, 62, 40, piani=4)
+    s += abete(318, 166, 44, 30, piani=3)
+    s += abete(578, 166, 70, 44, piani=4, luci=2, rng=rng, punta=True)
+    s += '<path d="M-10,166Q160,146 320,164T610,154L610,180L-10,180Z" fill="#F1F6FC"/>'
+    scatta("paese_01", w, h, svg(w, h, s), jpg=True)
+
+
+def salotto_01(nome="testata_01_v2"):
+    """Testata della 01: il titolo e, sotto, il salotto a Natale disegnato a linea.
+
+    Stile da biglietto d'auguri stampato: una sola linea d'oro, poche tinte piene messe un po'
+    fuori registro rispetto alla linea, niente sfumature, bagliori o scritte in rilievo.
+    """
+    w, h = 568, 300
+    LINEA, CREMA, VERDE, PARETE = "#F2C66D", "#FFF3D6", "#1E7B5C", "#0B3A7E"
+    tinte, linee = [], []
+
+    def tinta(d, colore, dx=3.0, dy=3.0):
+        tinte.append(f'<path d="{d}" fill="{colore}" transform="translate({dx} {dy})"/>')
+
+    def linea(d, larg=1.9, colore=LINEA, pieno="none"):
+        linee.append(f'<path d="{d}" fill="{pieno}" stroke="{colore}" stroke-width="{larg}" stroke-linecap="round" stroke-linejoin="round"/>')
+
+    P = 264  # pavimento
+    # finestra ad arco, con la luna e la neve
+    fin = f"M34,{P - 26}V186A38,38 0 0 1 110,186V{P - 26}Z"
+    tinta(fin, PARETE)
+    linea(fin)
+    linea(f"M72,148V{P - 26}M34,198H110")
+    linea(f"M26,{P - 23}H118", 2.6)
+    tinte.append(f'<circle cx="93" cy="176" r="7.5" fill="{CREMA}"/>')
+    for x, y in ((50, 170), (60, 186), (86, 214), (48, 222), (98, 204), (58, 208), (88, 190)):
+        tinte.append(f'<circle cx="{x}" cy="{y}" r="1.6" fill="#FFFFFF"/>')
+
+    # poltrona
+    x = 166
+    schienale = f"M{x - 25},{P - 34}V{P - 72}Q{x - 25},{P - 92} {x},{P - 92}Q{x + 25},{P - 92} {x + 25},{P - 72}V{P - 34}Z"
+    seduta = f"M{x - 31},{P - 36}H{x + 31}V{P - 12}Q{x + 31},{P - 7} {x + 26},{P - 7}H{x - 26}Q{x - 31},{P - 7} {x - 31},{P - 12}Z"
+    def bracciolo(bx):
+        return f"M{bx},{P - 44}Q{bx},{P - 52} {bx + 7},{P - 52}Q{bx + 14},{P - 52} {bx + 14},{P - 44}V{P - 7}H{bx}Z"
+    tinta(schienale, "#A51D24")
+    cuscino = f"M{x - 12},{P - 62}L{x + 8},{P - 66}L{x + 13},{P - 44}L{x - 8},{P - 40}Z"
+    linea(schienale, pieno=ROSSO)
+    linea(cuscino, pieno=CREMA)
+    linea(seduta, pieno=ROSSO)
+    linea(bracciolo(x - 40), pieno=ROSSO)
+    linea(bracciolo(x + 26), pieno=ROSSO)
+    linea(f"M{x - 26},{P - 7}V{P}M{x + 26},{P - 7}V{P}", 2.4)
+
+    # camino
+    cx = 300
+    corpo = f"M{cx - 74},{P}V174H{cx + 74}V{P}"
+    tinta(f"M{cx - 74},{P}V174H{cx + 74}V{P}Z", "#A8483A")
+    bocca = f"M{cx - 31},{P}V{P - 30}A31,31 0 0 1 {cx + 31},{P - 30}V{P}Z"
+    tinte.append(f'<path d="{bocca}" fill="{NOTTE}" transform="translate(3 3)"/>')
+    linea(corpo)
+    linea(bocca)
+    mensola = f"M{cx - 84},164H{cx + 84}V174H{cx - 84}Z"
+    tinta(mensola, CREMA)
+    linea(mensola)
+    # qualche mattone accennato
+    linea(f"M{cx - 66},{P - 16}h16M{cx - 60},{P - 34}h14M{cx + 46},{P - 20}h16M{cx + 44},{P - 40}h14M{cx - 68},{P - 52}h10M{cx + 56},{P - 56}h10", 1.4, "#E9A08F")
+    # fuoco
+    fiamma = (f"M{cx - 15},{P - 5}C{cx - 24},{P - 18} {cx - 12},{P - 26} {cx - 10},{P - 38}C{cx - 3},{P - 30} {cx + 1},{P - 34} {cx},{P - 46}"
+              f"C{cx + 12},{P - 34} {cx + 19},{P - 20} {cx + 14},{P - 5}Z")
+    tinte.append(f'<path d="{fiamma}" fill="#F59E3B" transform="translate(2 2)"/>')
+    tinte.append(f'<path d="M{cx - 6},{P - 5}C{cx - 11},{P - 13} {cx - 3},{P - 18} {cx - 1},{P - 26}C{cx + 6},{P - 18} {cx + 9},{P - 12} {cx + 6},{P - 5}Z" fill="{CREMA}" transform="translate(2 2)"/>')
+    linea(fiamma)
+    linea(f"M{cx - 22},{P - 3}H{cx + 22}", 3.2)
+    # calze appese alla mensola
+    for sx, col in ((cx - 60, ROSSO), (cx - 36, CREMA), (cx + 36, VERDE), (cx + 60, ROSSO)):
+        calza_d = f"M{sx - 5},180H{sx + 5}V196Q{sx + 5},199 {sx + 8},201L{sx + 12},203Q{sx + 16},206 {sx + 14},210Q{sx + 12},213 {sx + 7},212H{sx - 2}Q{sx - 6},212 {sx - 6},206Z"
+        tinta(calza_d, col, 2, 2)
+        linea(calza_d, 1.6)
+        linea(f"M{sx - 6},184H{sx + 6}", 1.6)
+        linea(f"M{sx},180V174", 1.4)
+    # sulla mensola: due cornici e due candele
+    for fx, fw, fh in ((cx - 58, 18, 22), (cx + 44, 16, 19)):
+        cornice = f"M{fx},{164 - fh}H{fx + fw}V164H{fx}Z"
+        tinta(cornice, CREMA, 2, 2)
+        linea(cornice, 1.6)
+        tinte.append(f'<circle cx="{fx + fw * 0.38}" cy="{164 - fh * 0.56}" r="2.6" fill="{ROSSO}"/><circle cx="{fx + fw * 0.68}" cy="{164 - fh * 0.48}" r="2.2" fill="{NOTTE}"/>')
+    for kx, kh in ((cx - 8, 20), (cx + 8, 14)):
+        candela = f"M{kx - 3},{164 - kh}H{kx + 3}V164H{kx - 3}Z"
+        tinta(candela, CREMA, 2, 2)
+        linea(candela, 1.6)
+        tinte.append(f'<path d="M{kx},{164 - kh - 11}q4.5,6 0,9.5q-4.5,-3.5 0,-9.5Z" fill="#F59E3B"/>')
+
+    # albero
+    ax, cima = 458, 162
+    piani = []
+    for k in range(4):
+        ty = cima + k * 21
+        by = ty + 34
+        mezzo = 18 + k * 9
+        piani.append(f"M{ax},{ty}L{ax + mezzo},{by}Q{ax},{by - 7} {ax - mezzo},{by}Z")
+    for d in reversed(piani):
+        tinta(d, VERDE)
+    for d in reversed(piani):
+        linea(d)
+    linea(f"M{ax - 4},{P - 5}V{P}M{ax + 4},{P - 5}V{P}", 2.2)
+    for bx, by, col in ((ax - 6, 190, ROSSO), (ax + 9, 204, LINEA), (ax - 14, 218, LINEA), (ax + 4, 226, ROSSO), (ax + 22, 240, CREMA), (ax - 24, 244, ROSSO), (ax - 2, 248, LINEA)):
+        tinte.append(f'<circle cx="{bx}" cy="{by}" r="3.2" fill="{col}"/>')
+    stella_cima = stella5(ax, cima - 5, 9, fill=LINEA)
+
+    # pacchetti
+    for px, pw, ph, col in ((512, 30, 24, ROSSO), (540, 22, 17, CREMA)):
+        box = f"M{px - pw / 2},{P - ph}H{px + pw / 2}V{P}H{px - pw / 2}Z"
+        tinta(box, col, 2.5, 2.5)
+        linea(box)
+        linea(f"M{px},{P - ph}V{P}", 1.6)
+        linea(f"M{px},{P - ph}q-9,-10 -11,-2q0,5 11,2q9,-10 11,-2q0,5 -11,2", 1.6)
+
+    # pavimento e tappeto
+    linea(f"M18,{P}H550", 2.2)
+    tinte.append(f'<ellipse cx="{cx}" cy="{P + 14}" rx="104" ry="7" fill="{ROSSO}" transform="translate(2 2)"/>')
+    linee.append(f'<ellipse cx="{cx}" cy="{P + 14}" rx="104" ry="7" fill="none" stroke="{LINEA}" stroke-width="1.8"/>')
+
+    s = f'<rect width="{w}" height="{h}" fill="{NOTTE}"/>'
+    for x, y, r in ((36, 44, 7), (534, 56, 6), (500, 26, 4), (64, 98, 4), (522, 118, 4)):
+        s += stella(x, y, r, LINEA, 1.0)
+    s += "".join(tinte) + "".join(linee) + stella_cima
+
+    testo = f'<div style="position:absolute;left:0;top:26px;width:{w}px;text-align:center;white-space:nowrap;">'
+    testo += '<div style="font-size:29px;line-height:34px;font-weight:800;letter-spacing:-0.6px;color:#FFFFFF;">Quest’anno l’hai trovato</div>'
+    testo += f'<div style="font-size:58px;line-height:62px;font-weight:900;letter-spacing:-2.4px;color:{MENTA};">un po’ più curvo?</div>'
+    testo += "</div>"
+    scatta(nome, w, h, svg(w, h, s) + testo, jpg=True)
+
+
+TUTTE = {"festone_alto": festone_alto, "testata_00": testata, "testata_00_v2": testata_v2, "regalo": regalo, "agrifoglio": rametto,
+         "divisore": divisore, "luminarie": luminarie, "bosco": bosco,
+         "stellina_01": stellina_01,
+         "testata_01": lambda: salotto_01("testata_01"), "testata_01_v2": salotto_01, "festone_01": festone_01, "divisore_01": divisore_01,
+         "paese_01": paese_01}
+
+if __name__ == "__main__":
+    filtro = sys.argv[1] if len(sys.argv) > 1 else ""
+    for nome, fn in TUTTE.items():
+        if (filtro == nome) if filtro in TUTTE else (filtro in nome):
+            fn()
