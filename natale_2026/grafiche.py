@@ -470,6 +470,50 @@ def regalo():
     scatta("regalo", w, h, svg(w, h, s), colori=255)
 
 
+def quattro_00():
+    """Le quattro email della 00, senza date e senza titoli: quattro buste con il sigillo numerato.
+
+    La prima ha il cartellino «OGGI», l'ultima il fiocco d'oro del regalo. Su bianco, trasparente.
+    """
+    w, h = 440, 132
+    s = """<radialGradient id="b-abete" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#9BE8C0"/><stop offset=".35" stop-color="#1E8A62"/><stop offset="1" stop-color="#0A3A2E"/></radialGradient>
+<linearGradient id="carta" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FFFEF8"/><stop offset="1" stop-color="#FBE9BF"/></linearGradient>
+<linearGradient id="aletta" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FFF6DC"/><stop offset="1" stop-color="#F4D58E"/></linearGradient>"""
+    centri, bw, bh, top = (58, 166, 274, 382), 84, 58, 52
+    # il filo tratteggiato che le unisce
+    for a, b in zip(centri, centri[1:]):
+        s += f'<path d="M{a + bw / 2 + 7},{top + bh / 2}H{b - bw / 2 - 7}" stroke="#E0A93A" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="1 6"/>'
+    sigilli = (("rosso", "#FFFFFF"), ("abete", "#FFFFFF"), ("notte", "#FFFFFF"), ("oro", NOTTE))
+    for k, cx in enumerate(centri):
+        x0, x1, y0, y1 = cx - bw / 2, cx + bw / 2, top, top + bh
+        s += f'<ellipse cx="{cx}" cy="{y1 + 5}" rx="{bw * 0.44}" ry="5" fill="#B98A2E" opacity=".26" filter="url(#sfoca4)"/>'
+        s += f'<rect x="{x0}" y="{y0}" width="{bw}" height="{bh}" rx="7" fill="url(#carta)" stroke="#E0A93A" stroke-width="1.5"/>'
+        s += f'<path d="M{x0 + 3},{y1 - 3}L{cx - 9},{y0 + bh * 0.56}M{x1 - 3},{y1 - 3}L{cx + 9},{y0 + bh * 0.56}" stroke="#E7BE66" stroke-width="1.2" stroke-linecap="round"/>'
+        s += f'<path d="M{x0 + 2},{y0 + 5}Q{x0 + 2},{y0 + 1} {x0 + 7},{y0 + 1}H{x1 - 7}Q{x1 - 2},{y0 + 1} {x1 - 2},{y0 + 5}L{cx + 4},{y0 + bh * 0.60}Q{cx},{y0 + bh * 0.66} {cx - 4},{y0 + bh * 0.60}Z" fill="url(#aletta)" stroke="#E0A93A" stroke-width="1.3" stroke-linejoin="round"/>'
+        if k == 3:  # il nastro d'oro del regalo
+            s += f'<rect x="{cx - 5}" y="{y0}" width="10" height="{bh}" fill="url(#g-oro)" opacity=".95"/>'
+            s += fiocco(cx, y0 - 3, 0.5, oro=True)
+        col, ink = sigilli[k]
+        sy = y0 + bh * (0.66 if k == 3 else 0.60)
+        s += f'<circle cx="{cx}" cy="{sy + 2}" r="17" fill="{NOTTE}" opacity=".22" filter="url(#sfoca2)"/>'
+        s += f'<circle cx="{cx}" cy="{sy}" r="16.5" fill="url(#b-{col})"/>'
+        s += f'<ellipse cx="{cx - 8}" cy="{sy - 10}" rx="3.6" ry="1.8" transform="rotate(-32 {cx - 8} {sy - 10})" fill="#FFFFFF" opacity=".6"/>'
+        s += f'<text x="{cx}" y="{sy + 7}" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-size="20" font-weight="900" fill="{ink}">{k + 1}</text>'
+    # la prima: il cartellino «OGGI»
+    cx = centri[0]
+    s += f'<path d="M{cx},{top - 12}V{top + 3}" stroke="#D9A93F" stroke-width="1.2"/>'
+    s += f'<rect x="{cx - 36}" y="8" width="72" height="30" rx="15" fill="url(#g-fiocco)" filter="url(#ombra)"/>'
+    s += f'<rect x="{cx - 31}" y="11" width="62" height="3" rx="1.5" fill="#FFFFFF" opacity=".3"/>'
+    s += f'<text x="{cx + 1}" y="29.5" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-size="17" font-weight="900" letter-spacing="2" fill="#FFFFFF">OGGI</text>'
+    # l'ultima: il fiocco d'oro
+    # un rametto di agrifoglio e qualche stella
+    s += agrifoglio(centri[1] + bw / 2 - 6, top + 4, 0.46, rot=18)
+    s += agrifoglio(centri[2] - bw / 2 + 6, top + 4, 0.46, rot=-18)
+    for x, y, r, col in ((112, 20, 6, ORO), (220, 16, 7, ORO), (198, 36, 3.5, MENTA), (244, 34, 3.5, ROSSO), (328, 20, 6, ORO), (428, 30, 5, MENTA), (14, 60, 4, MENTA), (112, 122, 3.5, ROSSO), (220, 124, 4, ORO), (328, 122, 3.5, MENTA)):
+        s += stella(x, y, r, col, 0.95)
+    scatta("quattro_00", w, h, svg(w, h, s), colori=255)
+
+
 def rametto():
     """Rametto di agrifoglio per la firma."""
     w, h = 96, 76
@@ -754,13 +798,13 @@ def salotto_01(nome="testata_01_v2"):
     linee.append(f'<ellipse cx="{cx}" cy="{P + 14}" rx="104" ry="7" fill="none" stroke="{LINEA}" stroke-width="1.8"/>')
 
     s = f'<rect width="{w}" height="{h}" fill="{NOTTE}"/>'
-    for x, y, r in ((36, 44, 7), (534, 56, 6), (500, 26, 4), (64, 98, 4), (522, 118, 4)):
+    for x, y, r in ((30, 40, 7), (540, 52, 6), (512, 24, 4), (22, 132, 4), (548, 128, 4)):
         s += stella(x, y, r, LINEA, 1.0)
     s += "".join(tinte) + "".join(linee) + stella_cima
 
     testo = f'<div style="position:absolute;left:0;top:26px;width:{w}px;text-align:center;white-space:nowrap;">'
-    testo += '<div style="font-size:29px;line-height:34px;font-weight:800;letter-spacing:-0.6px;color:#FFFFFF;">Ogni anno qualcuno dice:</div>'
-    testo += f'<div style="font-size:50px;line-height:62px;font-weight:900;letter-spacing:-2px;color:{MENTA};">«Facciamo la foto!»</div>'
+    testo += '<div style="font-size:29px;line-height:34px;font-weight:800;letter-spacing:-0.6px;color:#FFFFFF;">Per te, mamma e papà erano</div>'
+    testo += f'<div style="font-size:46px;line-height:60px;font-weight:900;letter-spacing:-1.8px;color:{MENTA};">i più forti del mondo.</div>'
     testo += "</div>"
     scatta(nome, w, h, svg(w, h, s) + testo, jpg=True)
 
@@ -977,7 +1021,7 @@ def scene_02():
     scatta("icona_strisce", w, h, svg(w, h, f'<path d="M4,7H26M4,23H26" {st}/><path d="M8,12V18M13,12V18M18,12V18M23,12V18" stroke="#14664A" stroke-width="2.8" stroke-linecap="round"/>'))
 
 
-TUTTE = {"festone_alto": festone_alto, "testata_00": testata, "testata_00_v2": testata_v2, "regalo": regalo, "agrifoglio": rametto,
+TUTTE = {"festone_alto": festone_alto, "quattro_00": quattro_00, "testata_00": testata, "testata_00_v2": testata_v2, "regalo": regalo, "agrifoglio": rametto,
          "divisore": divisore, "luminarie": luminarie, "bosco": bosco,
          "stellina_01": stellina_01,
          "testata_01": lambda: salotto_01("testata_01"), "testata_01_v2": salotto_01, "festone_01": festone_01, "divisore_01": divisore_01,
