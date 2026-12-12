@@ -473,7 +473,7 @@ def regalo():
 def quattro_00():
     """Le quattro email della 00, senza date e senza titoli: quattro buste con il sigillo numerato.
 
-    La prima ha il cartellino «OGGI», l'ultima il fiocco d'oro del regalo. Su bianco, trasparente.
+    La prima ha il cartellino «DOMANI», l'ultima il fiocco d'oro del regalo. Su bianco, trasparente.
     """
     w, h = 440, 132
     s = """<radialGradient id="b-abete" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#9BE8C0"/><stop offset=".35" stop-color="#1E8A62"/><stop offset="1" stop-color="#0A3A2E"/></radialGradient>
@@ -499,17 +499,17 @@ def quattro_00():
         s += f'<circle cx="{cx}" cy="{sy}" r="16.5" fill="url(#b-{col})"/>'
         s += f'<ellipse cx="{cx - 8}" cy="{sy - 10}" rx="3.6" ry="1.8" transform="rotate(-32 {cx - 8} {sy - 10})" fill="#FFFFFF" opacity=".6"/>'
         s += f'<text x="{cx}" y="{sy + 7}" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-size="20" font-weight="900" fill="{ink}">{k + 1}</text>'
-    # la prima: il cartellino «OGGI»
+    # la prima: il cartellino «DOMANI»
     cx = centri[0]
     s += f'<path d="M{cx},{top - 12}V{top + 3}" stroke="#D9A93F" stroke-width="1.2"/>'
-    s += f'<rect x="{cx - 36}" y="8" width="72" height="30" rx="15" fill="url(#g-fiocco)" filter="url(#ombra)"/>'
-    s += f'<rect x="{cx - 31}" y="11" width="62" height="3" rx="1.5" fill="#FFFFFF" opacity=".3"/>'
-    s += f'<text x="{cx + 1}" y="29.5" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-size="17" font-weight="900" letter-spacing="2" fill="#FFFFFF">OGGI</text>'
+    s += f'<rect x="{cx - 50}" y="8" width="100" height="30" rx="15" fill="url(#g-fiocco)" filter="url(#ombra)"/>'
+    s += f'<rect x="{cx - 44}" y="11" width="88" height="3" rx="1.5" fill="#FFFFFF" opacity=".3"/>'
+    s += f'<text x="{cx + 1}" y="29.5" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-size="17" font-weight="900" letter-spacing="2" fill="#FFFFFF">DOMANI</text>'
     # l'ultima: il fiocco d'oro
     # un rametto di agrifoglio e qualche stella
     s += agrifoglio(centri[1] + bw / 2 - 6, top + 4, 0.46, rot=18)
     s += agrifoglio(centri[2] - bw / 2 + 6, top + 4, 0.46, rot=-18)
-    for x, y, r, col in ((112, 20, 6, ORO), (220, 16, 7, ORO), (198, 36, 3.5, MENTA), (244, 34, 3.5, ROSSO), (328, 20, 6, ORO), (428, 30, 5, MENTA), (14, 60, 4, MENTA), (112, 122, 3.5, ROSSO), (220, 124, 4, ORO), (328, 122, 3.5, MENTA)):
+    for x, y, r, col in ((128, 22, 6, ORO), (220, 16, 7, ORO), (198, 36, 3.5, MENTA), (244, 34, 3.5, ROSSO), (328, 20, 6, ORO), (428, 30, 5, MENTA), (14, 60, 4, MENTA), (112, 122, 3.5, ROSSO), (220, 124, 4, ORO), (328, 122, 3.5, MENTA)):
         s += stella(x, y, r, col, 0.95)
     scatta("quattro_00", w, h, svg(w, h, s), colori=255)
 
@@ -803,7 +803,7 @@ def salotto_01(nome="testata_01_v2"):
     s += "".join(tinte) + "".join(linee) + stella_cima
 
     testo = f'<div style="position:absolute;left:0;top:26px;width:{w}px;text-align:center;white-space:nowrap;">'
-    testo += '<div style="font-size:29px;line-height:34px;font-weight:800;letter-spacing:-0.6px;color:#FFFFFF;">Per te, mamma e papà erano</div>'
+    testo += '<div style="font-size:29px;line-height:34px;font-weight:800;letter-spacing:-0.6px;color:#FFFFFF;">Mamma, papà e i nonni erano</div>'
     testo += f'<div style="font-size:46px;line-height:60px;font-weight:900;letter-spacing:-1.8px;color:{MENTA};">i più forti del mondo.</div>'
     testo += "</div>"
     scatta(nome, w, h, svg(w, h, s) + testo, jpg=True)
@@ -906,15 +906,15 @@ def porta_02(nome="testata_02_v2"):
     for x0, x1 in ((84, 118), (392, 432), (486, 506)):
         tinte.append(f'<path d="M{x0},{P}Q{(x0 + x1) / 2},{P - 12} {x1},{P}Z" fill="#FFFFFF"/>')
     # neve che cade
-    neve = [(34, 60), (92, 118), (30, 196), (104, 150), (222, 150), (236, 196), (410, 150), (424, 208), (498, 150), (540, 108),
+    neve = [(24, 70), (92, 128), (30, 196), (104, 150), (222, 150), (236, 196), (410, 150), (424, 208), (498, 150), (552, 132),
             (536, 190), (548, 40), (26, 24), (220, 232), (350, 168), (88, 216), (508, 196)]
     s = f'<rect width="{w}" height="{h}" fill="{VERDE_02}"/>'
     for x, y in neve:
         s += f'<circle cx="{x}" cy="{y}" r="2" fill="{CREMA_02}" opacity=".85"/>'
     s += "".join(tinte) + "".join(linee) + stella_cima
     testo = f'<div style="position:absolute;left:0;top:30px;width:{w}px;text-align:center;white-space:nowrap;">'
-    testo += '<div style="font-size:33px;line-height:39px;font-weight:800;letter-spacing:-0.8px;color:#FFFFFF;">Forse è già successo.</div>'
-    testo += f'<div style="font-size:45px;line-height:52px;font-weight:900;letter-spacing:-1.8px;color:{MENTA};">E non te l’ha detto.</div>'
+    testo += '<div style="font-size:30px;line-height:38px;font-weight:800;letter-spacing:-0.7px;color:#FFFFFF;">Genitori e nonni, forse,</div>'
+    testo += f'<div style="font-size:40px;line-height:50px;font-weight:900;letter-spacing:-1.5px;color:{MENTA};">ti nascondono una cosa.</div>'
     testo += "</div>"
     scatta(nome, w, h, svg(w, h, s) + testo, jpg=True)
 
