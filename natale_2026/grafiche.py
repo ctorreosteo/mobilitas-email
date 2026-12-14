@@ -347,7 +347,7 @@ def festone_alto():
     scatta("festone_alto", w, h, svg(w, h, s), colori=255)
 
 
-# Il titolo dell'email 00, uguale nelle due versioni (con la storia e senza).
+# Il titolo dell'email 00.
 TITOLO_00 = (("Ti ricordi", "bianco", 40), ("chi preparava", "menta", 56), ("il Natale?", "menta", 56))
 
 
@@ -579,11 +579,6 @@ def bosco():
     scatta("bosco", w, h, svg(w, h, s), jpg=True)
 
 
-def testata_v2():
-    """Testata della versione senza storia: il titolo è la frase chiave dell'email."""
-    testata(TITOLO_00, nome="testata_00_v2")
-
-
 def stellina_01():
     """La stellina d'oro degli elenchi (email 01)."""
     w = h = 26
@@ -686,7 +681,7 @@ def paese_01():
     scatta("paese_01", w, h, svg(w, h, s), jpg=True)
 
 
-def salotto_01(nome="testata_01_v2"):
+def salotto_01(nome="testata_01"):
     """Testata della 01: il titolo e, sotto, il salotto a Natale disegnato a linea.
 
     Stile da biglietto d'auguri stampato: una sola linea d'oro, poche tinte piene messe un po'
@@ -816,7 +811,7 @@ def salotto_01(nome="testata_01_v2"):
 VERDE_02, VERDE_CHIARO, LINEA_02, CREMA_02 = "#0F4E3A", "#2C9A68", "#F6E3B0", "#FFF3D6"
 
 
-def porta_02(nome="testata_02_v2"):
+def porta_02(nome="testata_02"):
     """Testata della 02: il titolo e, sotto, la porta di casa disegnata a linea (stile biglietto stampato)."""
     w, h = 568, 300
     tinte, linee = [], []
@@ -1021,12 +1016,12 @@ def scene_02():
     scatta("icona_strisce", w, h, svg(w, h, f'<path d="M4,7H26M4,23H26" {st}/><path d="M8,12V18M13,12V18M18,12V18M23,12V18" stroke="#14664A" stroke-width="2.8" stroke-linecap="round"/>'))
 
 
-TUTTE = {"festone_alto": festone_alto, "quattro_00": quattro_00, "testata_00": testata, "testata_00_v2": testata_v2, "regalo": regalo, "agrifoglio": rametto,
+TUTTE = {"festone_alto": festone_alto, "quattro_00": quattro_00, "testata_00": testata, "regalo": regalo, "agrifoglio": rametto,
          "divisore": divisore, "luminarie": luminarie, "bosco": bosco,
          "stellina_01": stellina_01,
-         "testata_01": lambda: salotto_01("testata_01"), "testata_01_v2": salotto_01, "festone_01": festone_01, "divisore_01": divisore_01,
+         "testata_01": salotto_01, "festone_01": festone_01, "divisore_01": divisore_01,
          "paese_01": paese_01,
-         "testata_02": lambda: porta_02("testata_02"), "testata_02_v2": porta_02, "festone_02": festone_02, "divisore_02": divisore_02,
+         "testata_02": porta_02, "festone_02": festone_02, "divisore_02": divisore_02,
          "fondo_02": fondo_02, "icone_02": icone_02, "scene_02": scene_02}
 
 if __name__ == "__main__":

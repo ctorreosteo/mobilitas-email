@@ -132,6 +132,8 @@ Ogni beneficio sta dentro una scena e si introduce con “può aiutare a” o co
 
 ## 7. La storia: “Da un Natale all'altro”
 
+> **Deciso il 14/12/2026:** le email si fanno in una sola versione, senza la storia a episodi: niente video, GIF o personaggi dentro le email. I file sono `natale_2026_NN.html`. Questa sezione resta solo come riferimento della mini-serie.
+
 - **La storia:** una sola per tutta la campagna, l'anno che passa tra due Natali visto da chi guarda un genitore cambiare (più curvo, più lento, più piccolo). È scritta in seconda persona: il protagonista è chi legge.
 - **I capitoli:** E1 “Quando è diventato così?”, E2 “Quello che non ti dice”, E3 “Tocca a te”, E4 “Il regalo”.
 - **La mini-serie:** 4 episodi in animazione 3D di circa 60 secondi, uno in ogni email da E1 a E4: 1 “Più piccolo”, 2 “Quello che non dice”, 3 “Tocca a noi”, 4 “Il regalo”.
@@ -178,14 +180,13 @@ Ogni beneficio sta dentro una scena e si introduce con “può aiutare a” o co
 ## 9. Note per l'impaginazione
 
 - **Un'azione principale per email:** in E0 il “Sì”; in E4 ed E5 l'acquisto sulla landing.
-- **Il video:** le email non riproducono video, quindi l'episodio entra come immagine o GIF con il tasto play che porta al video ospitato. In E0 la GIF è muta e non cliccabile.
+- **Il video:** nelle email non c'è (vedi la nota nella sezione 7).
 - **Segnaposto:**
   - [Nome] per la personalizzazione;
-  - [LINK LANDING];
-  - [LINK EPISODIO 1–4].
+  - [LINK LANDING].
 
 ## 10. Da verificare
 
 - Testimonianze reali, con consenso, per E3.
 - Che le tecniche adattate a osteoporosi, protesi e terapie in corso siano la prassi dello studio (E3).
-- Link della landing e dove ospitare gli episodi.
+- Link della landing.
