@@ -15,16 +15,10 @@
   Alternativi: Forse è già successo, e non te l’hanno detto · La telefonata che nessuno vuole ricevere
   Preheader:   Lo fanno per non farti preoccupare, e per non perdere la loro libertà.
 
-  DA COMPILARE PRIMA DELL'INVIO (cerca le parentesi quadre):
-  1. [LINK SÌ]             pulsante «Sì, mi è successo»: pagina di ringraziamento + tag sul contatto. Compare 2 volte.
-  2. [LINK NO]             pulsante «No, per fortuna»: pagina di ringraziamento. Compare 2 volte.
-  3. *|UNSUB|*             link di disiscrizione: da verificare con un invio di prova.
-  4. src="img/...          le illustrazioni di Natale sono nella cartella img/ (le disegna grafiche.py).
-                           Prima dell'invio vanno caricate online e ogni src="img/ va sostituito con l'indirizzo pubblico.
-
-  PAGINE DOPO IL CLIC:
-  «Sì, mi è successo»: Grazie per avercelo detto. Succede a molte più famiglie di quanto si pensi. Mercoledì ti raccontiamo cosa si può fare prima.
-  «No, per fortuna»:   Per fortuna. Mercoledì ti raccontiamo cosa si può fare prima.
+  DA COMPILARE PRIMA DELL'INVIO:
+  1. *|UNSUB|*             link di disiscrizione: da verificare con un invio di prova.
+  2. src="img/...          le illustrazioni di Natale sono nella cartella img/ (le disegna grafiche.py).
+                           Per l'invio si usa il file di da_incollare/ (pubblica.py), che ha già gli indirizzi pubblici.
 -->
 <!--[if !mso]><!-->
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800;900&amp;display=swap" rel="stylesheet">
@@ -150,19 +144,41 @@
                 </td>
               </tr>
 
-              <!-- 4. IL DATO SUL MEDICO · rende credibile la rivelazione e la porta in casa di chi legge -->
-              <tr><td style="padding:26px 0 0 0;"><p style="margin:0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:16px; line-height:1.7; color:#002552;">Succede più spesso di quanto&nbsp;pensi:<br>dopo i 65 anni, meno della&nbsp;metà<br>di chi cade lo dice al suo&nbsp;medico.*<br><strong style="font-weight:800;">Figurati in&nbsp;famiglia.</strong></p></td></tr>
+              <!-- 4. IL DATO SUL MEDICO · rende credibile la rivelazione e la porta in casa di chi legge (grassetto solo sul dato) -->
+              <tr><td style="padding:26px 0 0 0;"><p style="margin:0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:16px; line-height:1.7; color:#002552;">Succede più spesso di quanto&nbsp;pensi:<br>dopo i 65 anni, <strong style="font-weight:800;">più della&nbsp;metà</strong><br><strong style="font-weight:800;">di chi cade non lo&nbsp;dice</strong><br><strong style="font-weight:800;">nemmeno al suo&nbsp;medico.*</strong><br>Figurati ai figli e ai&nbsp;nipoti.</p></td></tr>
 
-              <!-- 5. LA PROVA · la scena della scoperta, in seconda persona: due dettagli che chi l'ha vissuta riconosce -->
-              <tr><td style="padding:18px 0 0 0;"><p style="margin:0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:16px; line-height:1.7; color:#002552;">Magari l’hai scoperto per&nbsp;caso,<br>da un livido sul braccio&nbsp;coperto<br>in fretta con la&nbsp;manica:<br><strong style="font-weight:800;">«Niente, ho&nbsp;sbattuto.»</strong></p></td></tr>
-              <tr><td style="padding:18px 0 0 0;"><p style="margin:0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:16px; line-height:1.7; color:#002552;">Oppure te l’ha detto una&nbsp;vicina,<br>chiedendoti «Adesso come&nbsp;va?»,<br><strong style="font-weight:800;">mentre tu non ne sapevi&nbsp;niente.</strong></p></td></tr>
+              <!-- 5. LA PROVA · come lo si viene a sapere: per caso (una frase sola, senza battute) -->
+              <tr><td style="padding:18px 0 0 0;"><p style="margin:0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:16px; line-height:1.7; color:#002552;">Di solito <strong style="font-weight:800;">lo scopri per&nbsp;caso,</strong><br>da un livido sul&nbsp;braccio<br>o da una vicina che te ne&nbsp;parla<br>convinta che tu lo sappia&nbsp;già.</p></td></tr>
 
-              <!-- 6. IL SILENZIO RILETTO · non è una bugia: è un gesto d'amore e di libertà -->
-              <tr><td style="padding:18px 0 0 0;"><p style="margin:0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:16px; line-height:1.7; color:#002552;">Genitori e nonni non te lo&nbsp;dicono<br>perché ti vogliono&nbsp;bene<br>e <strong style="font-weight:800;">non vogliono farti&nbsp;preoccupare,</strong><br>adesso che hai la tua&nbsp;vita<br>e i tuoi&nbsp;pensieri.</p></td></tr>
-              <tr><td style="padding:18px 0 0 0;"><p style="margin:0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:16px; line-height:1.7; color:#002552;">E non te lo&nbsp;dicono<br><strong style="font-weight:800;">per non perdere la loro&nbsp;libertà.</strong><br>Sanno bene che cosa succede&nbsp;dopo:<br>tu ti spaventi, chiami ogni&nbsp;giorno,<br>e poi arriva il «lascia, faccio&nbsp;io».<br>Da quel giorno <strong style="font-weight:800;">decidono gli&nbsp;altri.</strong></p></td></tr>
+              <!-- 6. IL SILENZIO RILETTO · non è una bugia: i due motivi, in elenco (amore e libertà) -->
+              <tr><td style="padding:18px 0 0 0;"><p style="margin:0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:16px; line-height:1.7; color:#002552;">Genitori e nonni non te lo&nbsp;dicono<br><strong style="font-weight:800;">per due&nbsp;motivi.</strong></p></td></tr>
+              <tr>
+                <td style="padding:18px 0 0 0;">
+                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;">
+                    <tr>
+                      <td valign="top" width="46" style="width:46px; padding:0 0 14px 0;">
+                        <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" valign="middle" width="34" height="34" bgcolor="#C8242B" style="width:34px; height:34px; background-color:#C8242B; border-radius:17px; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:15px; line-height:34px; font-weight:800; color:#FFFFFF; text-align:center;">1</td></tr></table>
+                      </td>
+                      <td valign="top" style="padding:0 0 14px 0;">
+                        <p class="cap-t" style="margin:0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:17px; line-height:1.35; font-weight:800; letter-spacing:-0.2px; color:#002552;">Per non farti&nbsp;preoccupare.</p>
+                        <p style="margin:3px 0 0 0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:15px; line-height:1.5; color:#002552;">Ti vogliono bene, e&nbsp;sanno che hai già la&nbsp;tua&nbsp;vita e i&nbsp;tuoi&nbsp;pensieri.</p>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td valign="top" width="46" style="width:46px; padding:14px 0 0 0; border-top:1px solid #E6EAF0;">
+                        <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" valign="middle" width="34" height="34" bgcolor="#14664A" style="width:34px; height:34px; background-color:#14664A; border-radius:17px; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:15px; line-height:34px; font-weight:800; color:#FFFFFF; text-align:center;">2</td></tr></table>
+                      </td>
+                      <td valign="top" style="padding:14px 0 0 0; border-top:1px solid #E6EAF0;">
+                        <p class="cap-t" style="margin:0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:17px; line-height:1.35; font-weight:800; letter-spacing:-0.2px; color:#002552;">Per non perdere la&nbsp;libertà.</p>
+                        <p style="margin:3px 0 0 0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:15px; line-height:1.5; color:#002552;">Sanno che poi ti&nbsp;spaventi, chiami ogni&nbsp;giorno e cominci a decidere tu al&nbsp;posto&nbsp;loro.</p>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
 
               <!-- 7. LE RINUNCE SILENZIOSE · il piano della sicurezza: non dicono, fanno (quattro comportamenti veri); in fondo, che cosa c'è sotto -->
-              <tr><td style="padding:26px 0 0 0;"><p style="margin:0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:16px; line-height:1.7; color:#002552;">Però te ne puoi accorgere lo&nbsp;stesso,<br>perché dopo una&nbsp;caduta,<br>piano piano, cambiano&nbsp;abitudini<br>e smettono di fare delle&nbsp;cose,<br>senza dirlo a&nbsp;nessuno.</p></td></tr>
+              <tr><td style="padding:26px 0 0 0;"><p style="margin:0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:16px; line-height:1.7; color:#002552;">Però te ne puoi accorgere lo&nbsp;stesso,<br>perché dopo una&nbsp;caduta<br><strong style="font-weight:800;">cambiano le&nbsp;abitudini.</strong></p></td></tr>
               <tr>
                 <td style="padding:24px 0 0 0;">
                   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;">
@@ -224,8 +240,8 @@
                 </td>
               </tr>
 
-              <!-- 8. LA PAURA VERA · non il dolore: perdere la propria casa (la frase non detta ha il bordo tratteggiato) -->
-              <tr><td style="padding:28px 0 0 0;"><p style="margin:0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:16px; line-height:1.7; color:#002552;">Più del dolore, genitori e&nbsp;nonni<br>temono quello che viene&nbsp;dopo:<br>l’ospedale, e una&nbsp;frase<br>che non dicono mai ad alta&nbsp;voce:</p></td></tr>
+              <!-- 8. LA PAURA VERA · non il dolore: perdere la propria casa (il pensiero non detto ha il bordo tratteggiato) -->
+              <tr><td style="padding:28px 0 0 0;"><p style="margin:0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:16px; line-height:1.7; color:#002552;">Più del dolore, genitori e&nbsp;nonni<br>temono l’ospedale, e un&nbsp;pensiero<br>che tengono per&nbsp;sé:</p></td></tr>
               <tr>
                 <td style="padding:14px 0 0 0;">
                   <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="#FFF8E8" style="padding:13px 20px 14px 20px; background-color:#FFF8E8; border:2px dashed #E0B354; border-radius:18px 18px 18px 4px;"><p class="ev-t" style="margin:0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:21px; line-height:1.35; font-weight:900; letter-spacing:-0.3px; color:#002552;">«Non torno&nbsp;più<br class="m-br"> a&nbsp;<span style="color:#C8242B;">casa&nbsp;mia.</span>»</p></td></tr></table>
@@ -233,7 +249,7 @@
               </tr>
 
               <!-- 9. IL DATO · l'agitazione razionale: l'unico punto della serie con il dato sulle cadute -->
-              <tr><td style="padding:22px 0 0 0;"><p style="margin:0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:16px; line-height:1.7; color:#002552;">È la casa dove ogni&nbsp;anno,<br>a Natale, vi aspettano&nbsp;tutti<br>con la tavola già&nbsp;pronta.<br>E la loro non è una paura&nbsp;esagerata.</p></td></tr>
+              <tr><td style="padding:22px 0 0 0;"><p style="margin:0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:16px; line-height:1.7; color:#002552;">È la casa dove ogni&nbsp;anno,<br>a Natale, vi aspettano&nbsp;tutti<br>con la tavola già&nbsp;pronta.<br>E questa paura ha un&nbsp;motivo:</p></td></tr>
               <tr>
                 <td style="padding:16px 0 0 0;">
                   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#002552" style="width:100%; background-color:#002552; background-image:linear-gradient(160deg, #0C3E86 0%, #002552 70%); border-radius:22px; box-shadow:0 22px 44px -22px rgba(0,37,82,0.6);">
@@ -251,15 +267,15 @@
               <!-- 10. LA TELEFONATA E LA CATENA · le conseguenze per chi legge: si evoca, non si descrive -->
               <tr><td style="padding:28px 0 0 0;"><p style="margin:0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:16px; line-height:1.7; color:#002552;">Poi c’è la&nbsp;telefonata<br>che tutti&nbsp;temiamo:</p></td></tr>
               <tr><td style="padding:4px 0 0 0;"><p class="tel-t" style="margin:0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:28px; line-height:1.3; font-weight:900; letter-spacing:-0.6px; color:#C8242B;">«Ha fatto&nbsp;una<br class="m-br"> brutta&nbsp;caduta.»</p></td></tr>
-              <tr><td style="padding:14px 0 0 0;"><p style="margin:0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:16px; line-height:1.7; color:#002552;">Da lì cambia tutto in poche&nbsp;ore:<br>il pronto soccorso, e&nbsp;subito<br>la domanda «stanotte chi&nbsp;resta?»,<br>poi i turni, i permessi dal&nbsp;lavoro<br>e le discussioni in&nbsp;famiglia.</p></td></tr>
+              <tr><td style="padding:14px 0 0 0;"><p style="margin:0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:16px; line-height:1.7; color:#002552;">Da quel momento <strong style="font-weight:800;">cambia&nbsp;tutto</strong><br><strong style="font-weight:800;">anche per&nbsp;te:</strong><br>le notti in&nbsp;ospedale,<br>i permessi dal&nbsp;lavoro<br>e i turni da dividere in&nbsp;famiglia.</p></td></tr>
               <tr><td style="padding:18px 0 0 0;"><p style="margin:0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:16px; line-height:1.7; color:#002552;">E chi è caduto, da quel&nbsp;giorno,<br>per paura <strong style="font-weight:800;">si muove ancora&nbsp;meno.</strong></p></td></tr>
 
-              <!-- 11. LO SPECCHIO · la posta in gioco personale di chi legge -->
-              <tr><td style="padding:26px 0 0 0;"><p style="margin:0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:16px; line-height:1.7; color:#002552;">C’è un’ultima cosa, ed&nbsp;è<br>la più difficile da&nbsp;ammettere:<br>guardando i genitori e i&nbsp;nonni,<br><strong style="font-weight:800;">pensi a come sarai&nbsp;tu</strong><br><strong style="font-weight:800;">alla loro&nbsp;età.</strong></p></td></tr>
+              <!-- Il ponte verso la domanda: chi si muove meno, in un anno può cambiare molto -->
+              <tr><td style="padding:18px 0 0 0;"><p style="margin:0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:16px; line-height:1.7; color:#002552;">Ed è così che, in un solo&nbsp;anno,<br>genitori e nonni possono&nbsp;cambiare<br><strong style="font-weight:800;">più di quanto&nbsp;immagini.</strong><br>E allora la domanda è una&nbsp;sola:</p></td></tr>
 
-              <!-- 12. IL RIMPIANTO ANTICIPATO · il motore della serie, al plurale: genitori e nonni (barra rosso Natale) -->
+              <!-- 11. IL RIMPIANTO ANTICIPATO · il motore della serie, al plurale: genitori e nonni (barra rosso Natale) -->
               <tr>
-                <td style="padding:28px 0 0 0;">
+                <td style="padding:18px 0 0 0;">
                   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;">
                     <tr>
                       <td width="4" bgcolor="#C8242B" style="width:4px; background-color:#C8242B; border-radius:4px; font-size:0; line-height:0;">&nbsp;</td>
@@ -271,10 +287,10 @@
                 </td>
               </tr>
 
-              <!-- 13. ONESTÀ E AGIRE PRIMA · nessuna promessa; lo strappo: chi aspetta e chi fa qualcosa prima -->
-              <tr><td style="padding:28px 0 0 0;"><p style="margin:0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:16px; line-height:1.7; color:#002552;">Nessuno può&nbsp;prometterti<br>che non&nbsp;succederà.<br>Ma c’è chi aspetta che&nbsp;succeda<br>per fare&nbsp;qualcosa,<br>e <strong style="font-weight:800;">c’è chi <span style="background-image:linear-gradient(100deg, rgba(114,250,147,0.9) 10%, rgba(56,189,248,0.55) 95%); background-size:100% 36%; background-position:0 90%; background-repeat:no-repeat;">fa&nbsp;qualcosa&nbsp;prima.</span></strong></p></td></tr>
+              <!-- 12. ONESTÀ E AGIRE PRIMA · nessuna promessa; lo strappo: chi aspetta e chi fa qualcosa prima -->
+              <tr><td style="padding:28px 0 0 0;"><p style="margin:0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:16px; line-height:1.7; color:#002552;">Nessuno può&nbsp;prometterti<br>che una caduta non&nbsp;arriverà.<br>Però si può aspettare che&nbsp;succeda,<br>oppure <strong style="font-weight:800;"><span style="background-image:linear-gradient(100deg, rgba(114,250,147,0.9) 10%, rgba(56,189,248,0.55) 95%); background-size:100% 36%; background-position:0 90%; background-repeat:no-repeat;">fare&nbsp;qualcosa&nbsp;prima.</span></strong></p></td></tr>
 
-              <!-- 14. LO SPIRAGLIO · i benefici di E2 (2, 5, 7, 8) dentro una scena: la paura si chiude con un'immagine -->
+              <!-- 13. LO SPIRAGLIO · i benefici di E2 (2, 5, 7, 8) dentro una scena: la paura si chiude con un'immagine -->
               <tr>
                 <td style="padding:26px 0 0 0;">
                   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#EAFEF0" style="width:100%; background-color:#EAFEF0; border:1px solid #BDF5CE; border-radius:22px;">
@@ -311,75 +327,7 @@
                   </table>
                 </td>
               </tr>
-              <tr><td style="padding:26px 0 0 0;"><p style="margin:0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:16px; line-height:1.7; color:#002552;">C’è un modo che può&nbsp;aiutare<br>genitori e nonni a restare&nbsp;così,<br><strong style="font-weight:800;">e si può cominciare&nbsp;prima.</strong></p></td></tr>
-
-              <!-- 15. LA DOMANDA A UN CLIC · il piccolo impegno: chi clicca «Sì» è il contatto più caldo della lista -->
-              <tr>
-                <td style="padding:28px 0 0 0;">
-                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#FFF8E8" style="width:100%; background-color:#FFF8E8; border:1px solid #F1DCA6; border-radius:22px;">
-                    <tr>
-                      <td class="card" align="center" style="padding:22px 24px 26px 24px;">
-                        <p style="margin:0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:10px; line-height:14px; font-weight:800; letter-spacing:2.4px; color:#A51D24; text-align:center;">UNA DOMANDA PER&nbsp;TE</p>
-                        <p class="q-t" style="margin:8px 0 0 0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:26px; line-height:32px; font-weight:900; letter-spacing:-0.5px; color:#002552; text-align:center;">Ti è mai&nbsp;capitato<br>di scoprire una&nbsp;caduta<br>solo&nbsp;dopo?</p>
-                <!-- Pulsante -->
-                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%; margin-top:20px;">
-                  <tr>
-                    <td align="center" style="padding:0;">
-                      <!--[if mso]><v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="[LINK SÌ]" style="height:64px; v-text-anchor:middle; width:440px;" arcsize="50%" strokecolor="#72FA93" fillcolor="#72FA93"><w:anchorlock/><center style="color:#002552; font-family:Arial, Helvetica, sans-serif; font-size:16px; font-weight:bold;">Sì, mi è successo</center></v:roundrect><![endif]-->
-                      <!--[if !mso]><!-->
-                      <table role="presentation" class="btn-table" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto;">
-                        <tr>
-                          <td class="btn-td" align="center" bgcolor="#72FA93" style="border-radius:999px; background-color:#72FA93; background-image:linear-gradient(180deg, #A6FFBE 0%, #72FA93 55%, #58E57F 100%); box-shadow:0 20px 36px -14px rgba(114,250,147,0.75), 0 10px 20px -10px rgba(0,37,82,0.6), inset 0 2px 0 rgba(255,255,255,0.7), inset 0 -3px 0 rgba(0,37,82,0.14);">
-                            <a class="btn-a" href="[LINK SÌ]" target="_blank" style="display:block; padding:10px 10px 10px 30px; text-decoration:none; color:#002552; border-radius:999px;">
-                              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-                                <tr>
-                                  <td class="btn-txt" valign="middle" align="left" style="padding-right:18px; text-align:left;"><span class="btn-t" style="display:block; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:17px; line-height:22px; font-weight:800; letter-spacing:-0.2px; color:#002552;">Sì, mi&nbsp;è&nbsp;successo</span></td>
-                                  <td valign="middle" align="right" width="48" style="width:48px;">
-                                    <table role="presentation" cellpadding="0" cellspacing="0" border="0">
-                                      <tr>
-                                        <td align="center" valign="middle" width="48" height="48" bgcolor="#002552" style="width:48px; height:48px; border-radius:50%; background-color:#002552; background-image:linear-gradient(145deg, #1A4E93 0%, #002552 100%); box-shadow:inset 0 2px 0 rgba(255,255,255,0.18), 0 8px 16px -6px rgba(0,37,82,0.7), 0 0 0 4px rgba(0,37,82,0.10); text-align:center; font-size:0; line-height:0;">
-                                          <table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto;">
-                                            <tr>
-                                              <td valign="middle" style="font-size:0; line-height:0;"><div style="width:13px; height:4px; border-radius:2px 0 0 2px; background-color:#72FA93; font-size:0; line-height:0;">&nbsp;</div></td>
-                                              <td valign="middle" style="font-size:0; line-height:0;"><div style="width:0; height:0; border-top:8px solid transparent; border-bottom:8px solid transparent; border-left:11px solid #72FA93; font-size:0; line-height:0;"></div></td>
-                                            </tr>
-                                          </table>
-                                        </td>
-                                      </tr>
-                                    </table>
-                                  </td>
-                                </tr>
-                              </table>
-                            </a>
-                          </td>
-                        </tr>
-                      </table>
-                      <!--<![endif]-->
-                    </td>
-                  </tr>
-                </table>
-
-                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%; margin-top:12px;">
-                  <tr>
-                    <td align="center" style="padding:0;">
-                      <!--[if mso]><v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="[LINK NO]" style="height:52px; v-text-anchor:middle; width:440px;" arcsize="50%" strokecolor="#002552" strokeweight="2px" fillcolor="#FFFFFF"><w:anchorlock/><center style="color:#002552; font-family:Arial, Helvetica, sans-serif; font-size:16px; font-weight:bold;">No, per fortuna</center></v:roundrect><![endif]-->
-                      <!--[if !mso]><!-->
-                      <table role="presentation" class="btn-table" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto;">
-                        <tr>
-                          <td class="btn-td" align="center" bgcolor="#FFFFFF" style="border-radius:999px; background-color:#FFFFFF; border:2px solid #002552;">
-                            <a href="[LINK NO]" target="_blank" style="display:block; padding:13px 34px 13px 34px; text-decoration:none; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:16px; line-height:22px; font-weight:800; letter-spacing:-0.2px; color:#002552; text-align:center; border-radius:999px;">No,&nbsp;per&nbsp;fortuna</a>
-                          </td>
-                        </tr>
-                      </table>
-                      <!--<![endif]-->
-                    </td>
-                  </tr>
-                </table>
-                      </td>
-                    </tr>
-                  </table>
-                </td>
-              </tr>
+              <tr><td style="padding:26px 0 0 0;"><p style="margin:0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:16px; line-height:1.7; color:#002552;">C’è un modo che può&nbsp;aiutare<br>genitori e nonni a restare&nbsp;così,<br><strong style="font-weight:800;">senza aspettare una&nbsp;caduta.</strong></p></td></tr>
 
               <!-- Divisore: un rametto di agrifoglio -->
               <tr>
@@ -388,7 +336,7 @@
                 </td>
               </tr>
 
-              <!-- 16. OPEN LOOP · il ponte verso la prossima email (mercoledì) (ultima cosa letta: niente firma, lo studio è nel footer) -->
+              <!-- 14. OPEN LOOP · il ponte verso la prossima email, senza dire il giorno (ultima cosa letta: niente firma, lo studio è nel footer) -->
               <tr>
                 <td style="padding:26px 0 0 0;">
                   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;">
@@ -396,7 +344,7 @@
                       <td width="4" bgcolor="#72FA93" style="width:4px; background-color:#72FA93; border-radius:4px; font-size:0; line-height:0;">&nbsp;</td>
                       <td style="padding:2px 0 2px 18px;">
                         <p class="loop-t" style="margin:0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:22px; line-height:1.3; font-weight:900; letter-spacing:-0.4px; color:#002552;">Quel modo lo&nbsp;conosci<br class="m-br"> meglio di&nbsp;chiunque:<br><span style="background-image:linear-gradient(100deg, rgba(114,250,147,0.9) 10%, rgba(56,189,248,0.55) 95%); background-size:100% 36%; background-position:0 90%; background-repeat:no-repeat;">l’hai provato su&nbsp;di&nbsp;te.</span></p>
-                        <p style="margin:10px 0 0 0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:16px; line-height:1.7; color:#002552;"><strong style="font-weight:800;">Mercoledì te ne&nbsp;parliamo.</strong></p>
+                        <p style="margin:10px 0 0 0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:16px; line-height:1.7; color:#002552;"><strong style="font-weight:800;">Te ne parliamo<br class="m-br"> nella prossima&nbsp;email.</strong></p>
                       </td>
                     </tr>
                   </table>
