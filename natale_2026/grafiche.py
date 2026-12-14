@@ -915,26 +915,93 @@ def porta_02(nome="testata_02"):
 
 
 def festone_02():
-    """In cima alla card della 02: un filo di bandierine (su bianco), a tinte piene."""
-    w, h = 598, 104
-    seg = [((-10, 2), (150, 56), (299, 10)), ((299, 10), (448, 56), (608, 2))]
-    tinte_b = [ROSSO, "#1E7B5C", ORO, NOTTE]
+    """In cima alla card della 02: un filo con calze, bastoncini di zucchero, campanelle, guanti e stelle appesi
+    (su bianco), a tinte piene con la linea blu notte come le lanterne in fondo all'email."""
+    w, h = 598, 86
+    seg = [((-10, 4), (150, 52), (299, 12)), ((299, 12), (448, 52), (608, 4))]
+    verde, filo = "#1E7B5C", "#C58A1E"
+    lin = f'stroke="{NOTTE}" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"'
+
+    def calza(x, y, col, verso=1):
+        g = f'<line x1="{f(x)}" y1="{f(y)}" x2="{f(x)}" y2="{f(y + 8)}" stroke="{filo}" stroke-width="1.3"/>'
+        g += f'<g transform="translate({f(x)} {f(y + 10)}) scale({0.6 * verso} 0.6)">'
+        g += f'<path d="M-8,0H8V24Q8,29 13,32L20,36Q27,40 24,47Q21,53 12,52H-2Q-10,52 -9,42Z" fill="{col}" stroke="{NOTTE}" stroke-width="2.5" stroke-linejoin="round"/>'
+        g += '<path d="M13,51Q21,52 23,47Q25,42 21,39Q20,47 13,51Z" fill="#FFFFFF"/>'
+        g += '<path d="M-8,43Q-9,51 -2,51Q-7,48 -8,43Z" fill="#FFFFFF"/>'
+        g += f'<rect x="-10" y="-5" width="20" height="11" rx="3.5" fill="#FFFFFF" stroke="{NOTTE}" stroke-width="2.5"/>'
+        return g + "</g>"
+
+    def bastoncino(x, y, verso=1):
+        # il gancio guarda verso il centro; il filo lo prende in cima alla curva
+        d = f"M{f(x - 6 * verso)},{f(y + 44)}V{f(y + 15)}a6.5,6.5 0 0 {1 if verso == 1 else 0} {f(13 * verso)},0V{f(y + 19)}"
+        g = f'<line x1="{f(x)}" y1="{f(y)}" x2="{f(x)}" y2="{f(y + 8)}" stroke="{filo}" stroke-width="1.3"/>'
+        g += f'<path d="{d}" fill="none" stroke="{NOTTE}" stroke-width="8.6" stroke-linecap="round"/>'
+        g += f'<path d="{d}" fill="none" stroke="#FFFFFF" stroke-width="5.6" stroke-linecap="round"/>'
+        g += f'<path d="{d}" fill="none" stroke="{ROSSO}" stroke-width="5.6" stroke-dasharray="4.2 5.2" stroke-dashoffset="2"/>'
+        return g
+
+    def campanella(x, y):
+        g = f'<line x1="{f(x)}" y1="{f(y)}" x2="{f(x)}" y2="{f(y + 8)}" stroke="{filo}" stroke-width="1.3"/>'
+        g += f'<circle cx="{f(x)}" cy="{f(y + 39)}" r="3.4" fill="{filo}" {lin}/>'
+        g += (f'<path d="M{f(x)},{f(y + 10)}C{f(x - 9)},{f(y + 10)} {f(x - 10)},{f(y + 21)} {f(x - 11)},{f(y + 30)}L{f(x - 14)},{f(y + 36)}H{f(x + 14)}'
+              f'L{f(x + 11)},{f(y + 30)}C{f(x + 10)},{f(y + 21)} {f(x + 9)},{f(y + 10)} {f(x)},{f(y + 10)}Z" fill="{ORO}" {lin}/>')
+        g += f'<path d="M{f(x - 5)},{f(y + 17)}Q{f(x - 7)},{f(y + 23)} {f(x - 7.5)},{f(y + 29)}" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" fill="none"/>'
+        g += f'<path d="M{f(x)},{f(y + 11)}l-8,-4.5v9zM{f(x)},{f(y + 11)}l8,-4.5v9z" fill="{ROSSO}" {lin}/>'
+        g += f'<circle cx="{f(x)}" cy="{f(y + 11)}" r="2.6" fill="{ROSSO}" {lin}/>'
+        return g
+
+    def guanto(x, y, col, verso=1):
+        g = f'<line x1="{f(x)}" y1="{f(y)}" x2="{f(x)}" y2="{f(y + 8)}" stroke="{filo}" stroke-width="1.3"/>'
+        g += f'<ellipse cx="{f(x + 10 * verso)}" cy="{f(y + 25)}" rx="4.4" ry="7" transform="rotate({-28 * verso} {f(x + 10 * verso)} {f(y + 25)})" fill="{col}" {lin}/>'
+        g += f'<path d="M{f(x - 8.5)},{f(y + 15)}V{f(y + 32)}Q{f(x - 8.5)},{f(y + 42)} {f(x)},{f(y + 42)}Q{f(x + 8.5)},{f(y + 42)} {f(x + 8.5)},{f(y + 32)}V{f(y + 15)}Z" fill="{col}" {lin}/>'
+        g += f'<rect x="{f(x - 10)}" y="{f(y + 8)}" width="20" height="8.5" rx="3" fill="#FFFFFF" {lin}/>'
+        g += stella(x, y + 29, 5, colore="#FFFFFF")
+        return g
+
+    def stellona(x, y):
+        pts = []
+        for i in range(10):
+            rr = 13 if i % 2 == 0 else 6
+            ang = -math.pi / 2 + i * math.pi / 5
+            pts.append(f"{f(x + rr * math.cos(ang))},{f(y + 22 + rr * math.sin(ang))}")
+        g = f'<line x1="{f(x)}" y1="{f(y)}" x2="{f(x)}" y2="{f(y + 10)}" stroke="{filo}" stroke-width="1.3"/>'
+        return g + f'<polygon points="{" ".join(pts)}" fill="{ORO}" {lin}/>'
+
+    def rametto_piatto(cx, cy, rotazioni, k=1.0):
+        g = ""
+        for rot in rotazioni:
+            g += (f'<g transform="translate({f(cx)} {f(cy)}) rotate({rot}) scale({k})"><path d="M0,0C5,-6 8,-9 10,-5C12,-11 17,-12 18,-6C21,-11 26,-10 27,-5C29,-7 32,-4 34,0'
+                  f'C32,4 29,7 27,5C26,10 21,11 18,6C17,12 12,11 10,5C8,9 5,6 0,0Z" fill="{verde}" stroke="{NOTTE}" stroke-width="{f(1.5 / k)}" stroke-linejoin="round"/>'
+                  '<path d="M4,0H30" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.1" stroke-linecap="round"/></g>')
+        for ox, oy in ((-5, 3), (5, 3), (0, -4)):
+            g += f'<circle cx="{f(cx + ox * k)}" cy="{f(cy + oy * k)}" r="{f(4.6 * k)}" fill="{ROSSO}" {lin}/>'
+        return g
+
     s = ""
-    i = 0
     for p0, p1, p2 in seg:
-        n = 9
-        for k in range(n):
-            xa, ya, _ = bez(p0, p1, p2, (k + 0.14) / n)
-            xb, yb, _ = bez(p0, p1, p2, (k + 0.86) / n)
-            mx, my = (xa + xb) / 2, (ya + yb) / 2
-            col = tinte_b[i % 4]
-            s += f'<path d="M{f(xa)},{f(ya)}L{f(xb)},{f(yb)}L{f(mx)},{f(my + 30)}Z" fill="{col}"/>'
-            punto = NOTTE if col == ORO else "#FFFFFF"
-            s += f'<circle cx="{f(mx)}" cy="{f(my + 9)}" r="2.2" fill="{punto}"/>'
-            i += 1
-        s += f'<path d="M{p0[0]},{p0[1]}Q{p1[0]},{p1[1]} {p2[0]},{p2[1]}" stroke="#C58A1E" stroke-width="1.8" fill="none" stroke-linecap="round"/>'
-    s += stella5(299, 12, 9, fill=ORO)
-    scatta("festone_02", w, h, svg(w, h, s), colori=64)
+        s += f'<path d="M{p0[0]},{p0[1]}Q{p1[0]},{p1[1]} {p2[0]},{p2[1]}" stroke="{filo}" stroke-width="2" fill="none" stroke-linecap="round"/>'
+    sinistra = ["calza_r", "bastoncino", "campanella", "guanto_v", "stella", "calza_b"]
+    destra = ["calza_v", "stella", "guanto_r", "campanella", "bastoncino", "calza_r"]
+    for (p0, p1, p2), nomi, verso in ((seg[0], sinistra, 1), (seg[1], destra, -1)):
+        n = len(nomi)
+        for k, nome in enumerate(nomi):
+            t = 0.16 + k * 0.72 / (n - 1)
+            x, y, _ = bez(p0, p1, p2, t if verso == 1 else t - 0.04)
+            # la molletta sul filo
+            s += f'<rect x="{f(x - 2.2)}" y="{f(y - 4)}" width="4.4" height="9" rx="1.4" fill="#FFFFFF" {lin}/>'
+            if nome.startswith("calza"):
+                s += calza(x, y + 3, {"r": ROSSO, "v": verde, "b": NOTTE}[nome[-1]], verso)
+            elif nome == "bastoncino":
+                s += bastoncino(x, y + 3, verso)
+            elif nome == "campanella":
+                s += campanella(x, y + 3)
+            elif nome.startswith("guanto"):
+                s += guanto(x, y + 3, {"r": ROSSO, "v": verde}[nome[-1]], verso)
+            else:
+                s += stellona(x, y + 3)
+    s += rametto_piatto(299, 11, (158, 22), 1.05)
+    s += rametto_piatto(0, 5, (8, 72), 0.8) + rametto_piatto(598, 5, (172, 108), 0.8)
+    scatta("festone_02", w, h, svg(w, h, s), colori=128)
 
 
 def divisore_02():
