@@ -1104,14 +1104,16 @@ def passi_03(nome="testata_03"):
     P = 264
 
     def scarpone(x, k, colore):
-        corpo = (f"M{f(x)},{P}V{f(P - 34 * k)}H{f(x + 14 * k)}V{f(P - 14 * k)}Q{f(x + 14 * k)},{f(P - 10 * k)} {f(x + 19 * k)},{f(P - 9 * k)}"
-                 f"L{f(x + 27 * k)},{f(P - 7 * k)}Q{f(x + 34 * k)},{f(P - 6 * k)} {f(x + 34 * k)},{P}Z")
+        B = P - 6  # la suola sta sopra la neve
+        corpo = (f"M{f(x)},{B}V{f(B - 34 * k)}H{f(x + 14 * k)}V{f(B - 14 * k)}Q{f(x + 14 * k)},{f(B - 10 * k)} {f(x + 19 * k)},{f(B - 9 * k)}"
+                 f"L{f(x + 27 * k)},{f(B - 7 * k)}Q{f(x + 34 * k)},{f(B - 6 * k)} {f(x + 34 * k)},{B}Z")
         tinta(corpo, colore, 2.5, 2.5)
         linea(corpo)
-        orlo = f"M{f(x - 2 * k)},{f(P - 33 * k)}V{f(P - 41 * k)}H{f(x + 16 * k)}V{f(P - 33 * k)}Z"
+        orlo = f"M{f(x - 2 * k)},{f(B - 33 * k)}V{f(B - 41 * k)}H{f(x + 16 * k)}V{f(B - 33 * k)}Z"
         tinta(orlo, CREMA_03, 0, 0)
         linea(orlo)
-        linea(f"M{f(x + 14 * k)},{f(P - 26 * k)}H{f(x + 8 * k)}M{f(x + 14 * k)},{f(P - 19 * k)}H{f(x + 8 * k)}", 1.6)
+        linea(f"M{f(x + 14 * k)},{f(B - 26 * k)}H{f(x + 8 * k)}M{f(x + 14 * k)},{f(B - 19 * k)}H{f(x + 8 * k)}", 1.6)
+        linea(f"M{f(x - 1.5 * k)},{B}H{f(x + 35.5 * k)}", 3.2)
 
     # slitta con un pacco, a sinistra
     linea(f"M54,{P - 4}H136Q150,{P - 4} 150,{P - 18}Q150,{P - 25} 143,{P - 24}", 2.6)
@@ -1128,12 +1130,12 @@ def passi_03(nome="testata_03"):
     linea(f"M97,{P - 27}V{P - 71}", 4.2, CREMA_03)
     linea(f"M97,{P - 71}C84,{P - 90} 72,{P - 80} 97,{P - 71}C122,{P - 80} 110,{P - 90} 97,{P - 71}", 1.9, LINEA_03, CREMA_03)
     # scarponi grandi e scarponi piccoli, al centro
-    scarpone(228, 1.5, VERDE_CHIARO)
-    scarpone(252, 1.5, VERDE_CHIARO)
-    scarpone(326, 0.8, ORO)
-    scarpone(340, 0.8, ORO)
+    scarpone(196, 1.45, VERDE_CHIARO)
+    scarpone(254, 1.45, VERDE_CHIARO)
+    scarpone(322, 0.85, ORO)
+    scarpone(360, 0.85, ORO)
     # abete con la stella e due pacchi, a destra
-    ax, cima = 452, 150
+    ax, cima = 458, 150
     piani = []
     for k in range(4):
         ty = cima + k * 21
@@ -1148,15 +1150,15 @@ def passi_03(nome="testata_03"):
     for x, y, col in ((ax - 6, 184, ORO), (ax + 9, 200, CREMA_03), (ax - 14, 216, CREMA_03), (ax + 4, 226, ORO), (ax + 22, 240, ORO), (ax - 24, 242, CREMA_03)):
         tinte.append(f'<circle cx="{x}" cy="{y}" r="3.1" fill="{col}"/>')
     stella_cima = stella5(ax, cima - 6, 9.5, fill=ORO)
-    p1 = f"M500,{P}V{P - 26}H528V{P}Z"
+    p1 = f"M506,{P}V{P - 26}H534V{P}Z"
     tinta(p1, ORO, 2, 2)
     linea(p1)
-    linea(f"M514,{P}V{P - 26}", 3.6, CREMA_03)
-    linea(f"M514,{P - 26}C506,{P - 38} 498,{P - 31} 514,{P - 26}C530,{P - 31} 522,{P - 38} 514,{P - 26}", 1.7, LINEA_03, CREMA_03)
-    p2 = f"M532,{P}V{P - 17}H552V{P}Z"
+    linea(f"M520,{P}V{P - 26}", 3.6, CREMA_03)
+    linea(f"M520,{P - 26}C512,{P - 38} 504,{P - 31} 520,{P - 26}C536,{P - 31} 528,{P - 38} 520,{P - 26}", 1.7, LINEA_03, CREMA_03)
+    p2 = f"M538,{P}V{P - 17}H556V{P}Z"
     tinta(p2, VERDE_CHIARO, 2, 2)
     linea(p2)
-    linea(f"M542,{P}V{P - 17}", 3.0, CREMA_03)
+    linea(f"M547,{P}V{P - 17}", 3.0, CREMA_03)
     # la neve che cade
     neve = [(26, 26), (544, 34), (22, 112), (548, 118), (36, 176), (196, 160), (176, 208), (304, 150), (388, 166), (372, 214),
             (540, 176), (158, 136), (410, 134), (30, 226), (296, 200), (556, 222)]
@@ -1166,9 +1168,9 @@ def passi_03(nome="testata_03"):
     s += "".join(tinte) + "".join(linee) + stella_cima
     # la neve a terra, davanti a tutto, con due file di impronte: quelle grandi e quelle piccole
     s += f'<path d="M0,{P - 3}Q120,{P - 9} 284,{P - 3}T568,{P - 5}V{h}H0Z" fill="{NEVE_03}"/>'
-    for i, x in enumerate(range(26, 226, 29)):
+    for i, x in enumerate(range(22, 196, 29)):
         s += f'<ellipse cx="{x}" cy="{275 + (i % 2) * 6}" rx="7.5" ry="3.2" fill="#E3C8A2"/>'
-    for i, x in enumerate(range(40, 330, 20)):
+    for i, x in enumerate(range(34, 318, 20)):
         s += f'<ellipse cx="{x}" cy="{289 + (i % 2) * 4}" rx="4.2" ry="2" fill="#E3C8A2"/>'
     testo = f'<div style="position:absolute;left:0;top:28px;width:{w}px;text-align:center;white-space:nowrap;">'
     testo += '<div style="font-size:28px;line-height:36px;font-weight:800;letter-spacing:-0.7px;color:#FFFFFF;">Mamma, papà e i nonni ti hanno</div>'
@@ -1280,8 +1282,8 @@ def scene_03():
     """Le tre icone della card «Immagina il prossimo Natale» (email 03): linea verde abete, sfondo trasparente."""
     w = h = 30
     st = 'stroke="#14664A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"'
-    # il panettone
-    scatta("icona_panettone", w, h, svg(w, h, f'<path d="M6,14A9,9 0 0 1 24,14" {st}/><path d="M5,14H25L23,26H7Z" {st}/><path d="M11,14.5L12,25.5M15,14.5V25.5M19,14.5L18,25.5" stroke="#14664A" stroke-width="1.6" stroke-linecap="round"/>'))
+    # le posate: a tavola con tutti
+    scatta("icona_posate", w, h, svg(w, h, f'<path d="M6,4V9.5A3.5,3.5 0 0 0 13,9.5V4M9.5,4V26" {st}/><path d="M20,26V4C25,7 25,15 20,17" {st}/>'))
     # la sedia: alzarsi da tavola da soli
     scatta("icona_sedia", w, h, svg(w, h, f'<path d="M9,4V26M9,16H22V26M9,9H14" {st}/>'))
     # le impronte: due passi insieme
