@@ -1083,13 +1083,221 @@ def scene_02():
     scatta("icona_strisce", w, h, svg(w, h, f'<path d="M4,7H26M4,23H26" {st}/><path d="M8,12V18M13,12V18M18,12V18M23,12V18" stroke="#14664A" stroke-width="2.8" stroke-linecap="round"/>'))
 
 
+# ---------------------------------------------------------------- email 03
+# La 03 è «Ti hanno insegnato a camminare»: fuori, sulla neve, gli scarponi grandi accanto a quelli piccoli
+# e due file di impronte; in cima un nastro con il fiocco, perché si comincia a parlare del regalo.
+
+ROSSO_03, LINEA_03, CREMA_03, NEVE_03 = "#A51D24", "#F6E3B0", "#FFF3D6", "#FFF8EC"
+
+
+def passi_03(nome="testata_03"):
+    """Testata della 03: il titolo e, sotto, gli scarponi grandi e piccoli sulla neve, con le impronte (stile biglietto stampato)."""
+    w, h = 568, 300
+    tinte, linee = [], []
+
+    def tinta(d, colore, dx=3.0, dy=3.0):
+        tinte.append(f'<path d="{d}" fill="{colore}" transform="translate({dx} {dy})"/>')
+
+    def linea(d, larg=1.9, colore=LINEA_03, pieno="none"):
+        linee.append(f'<path d="{d}" fill="{pieno}" stroke="{colore}" stroke-width="{larg}" stroke-linecap="round" stroke-linejoin="round"/>')
+
+    P = 264
+
+    def scarpone(x, k, colore):
+        corpo = (f"M{f(x)},{P}V{f(P - 34 * k)}H{f(x + 14 * k)}V{f(P - 14 * k)}Q{f(x + 14 * k)},{f(P - 10 * k)} {f(x + 19 * k)},{f(P - 9 * k)}"
+                 f"L{f(x + 27 * k)},{f(P - 7 * k)}Q{f(x + 34 * k)},{f(P - 6 * k)} {f(x + 34 * k)},{P}Z")
+        tinta(corpo, colore, 2.5, 2.5)
+        linea(corpo)
+        orlo = f"M{f(x - 2 * k)},{f(P - 33 * k)}V{f(P - 41 * k)}H{f(x + 16 * k)}V{f(P - 33 * k)}Z"
+        tinta(orlo, CREMA_03, 0, 0)
+        linea(orlo)
+        linea(f"M{f(x + 14 * k)},{f(P - 26 * k)}H{f(x + 8 * k)}M{f(x + 14 * k)},{f(P - 19 * k)}H{f(x + 8 * k)}", 1.6)
+
+    # slitta con un pacco, a sinistra
+    linea(f"M54,{P - 4}H136Q150,{P - 4} 150,{P - 18}Q150,{P - 25} 143,{P - 24}", 2.6)
+    linea(f"M72,{P - 4}V{P - 20}M124,{P - 4}V{P - 20}", 2.2)
+    asse = f"M60,{P - 20}H134V{P - 27}H60Z"
+    tinta(asse, ORO, 2, 2)
+    linea(asse)
+    pacco = f"M76,{P - 27}V{P - 62}H118V{P - 27}Z"
+    tinta(pacco, VERDE_CHIARO)
+    linea(pacco)
+    cop = f"M72,{P - 62}V{P - 71}H122V{P - 62}Z"
+    tinta(cop, VERDE_CHIARO)
+    linea(cop)
+    linea(f"M97,{P - 27}V{P - 71}", 4.2, CREMA_03)
+    linea(f"M97,{P - 71}C84,{P - 90} 72,{P - 80} 97,{P - 71}C122,{P - 80} 110,{P - 90} 97,{P - 71}", 1.9, LINEA_03, CREMA_03)
+    # scarponi grandi e scarponi piccoli, al centro
+    scarpone(228, 1.5, VERDE_CHIARO)
+    scarpone(252, 1.5, VERDE_CHIARO)
+    scarpone(326, 0.8, ORO)
+    scarpone(340, 0.8, ORO)
+    # abete con la stella e due pacchi, a destra
+    ax, cima = 452, 150
+    piani = []
+    for k in range(4):
+        ty = cima + k * 21
+        by = ty + 36
+        mezzo = 18 + k * 9
+        piani.append(f"M{ax},{ty}L{ax + mezzo},{by}Q{ax},{by - 6} {ax - mezzo},{by}Z")
+    for d in reversed(piani):
+        tinta(d, VERDE_CHIARO)
+    for d in reversed(piani):
+        linea(d)
+    linea(f"M{ax},{P - 14}V{P}", 2.6)
+    for x, y, col in ((ax - 6, 184, ORO), (ax + 9, 200, CREMA_03), (ax - 14, 216, CREMA_03), (ax + 4, 226, ORO), (ax + 22, 240, ORO), (ax - 24, 242, CREMA_03)):
+        tinte.append(f'<circle cx="{x}" cy="{y}" r="3.1" fill="{col}"/>')
+    stella_cima = stella5(ax, cima - 6, 9.5, fill=ORO)
+    p1 = f"M500,{P}V{P - 26}H528V{P}Z"
+    tinta(p1, ORO, 2, 2)
+    linea(p1)
+    linea(f"M514,{P}V{P - 26}", 3.6, CREMA_03)
+    linea(f"M514,{P - 26}C506,{P - 38} 498,{P - 31} 514,{P - 26}C530,{P - 31} 522,{P - 38} 514,{P - 26}", 1.7, LINEA_03, CREMA_03)
+    p2 = f"M532,{P}V{P - 17}H552V{P}Z"
+    tinta(p2, VERDE_CHIARO, 2, 2)
+    linea(p2)
+    linea(f"M542,{P}V{P - 17}", 3.0, CREMA_03)
+    # la neve che cade
+    neve = [(26, 26), (544, 34), (22, 112), (548, 118), (36, 176), (196, 160), (176, 208), (304, 150), (388, 166), (372, 214),
+            (540, 176), (158, 136), (410, 134), (30, 226), (296, 200), (556, 222)]
+    s = f'<rect width="{w}" height="{h}" fill="{ROSSO_03}"/>'
+    for x, y in neve:
+        s += f'<circle cx="{x}" cy="{y}" r="2" fill="{CREMA_03}" opacity=".85"/>'
+    s += "".join(tinte) + "".join(linee) + stella_cima
+    # la neve a terra, davanti a tutto, con due file di impronte: quelle grandi e quelle piccole
+    s += f'<path d="M0,{P - 3}Q120,{P - 9} 284,{P - 3}T568,{P - 5}V{h}H0Z" fill="{NEVE_03}"/>'
+    for i, x in enumerate(range(26, 226, 29)):
+        s += f'<ellipse cx="{x}" cy="{275 + (i % 2) * 6}" rx="7.5" ry="3.2" fill="#E3C8A2"/>'
+    for i, x in enumerate(range(40, 330, 20)):
+        s += f'<ellipse cx="{x}" cy="{289 + (i % 2) * 4}" rx="4.2" ry="2" fill="#E3C8A2"/>'
+    testo = f'<div style="position:absolute;left:0;top:28px;width:{w}px;text-align:center;white-space:nowrap;">'
+    testo += '<div style="font-size:28px;line-height:36px;font-weight:800;letter-spacing:-0.7px;color:#FFFFFF;">Mamma, papà e i nonni ti hanno</div>'
+    testo += '<div style="font-size:42px;line-height:52px;font-weight:900;letter-spacing:-1.6px;color:#FFDD85;">insegnato a camminare.</div>'
+    testo += "</div>"
+    scatta(nome, w, h, svg(w, h, s) + testo, jpg=True)
+
+
+def festone_03():
+    """In cima alla card della 03: un nastro da regalo con il fiocco al centro (su bianco), a tinte piene con la linea blu notte."""
+    w, h = 598, 74
+    lin = f'stroke="{NOTTE}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"'
+    s = f'<rect x="-4" y="14" width="606" height="18" fill="#1E7B5C" {lin}/>'
+    s += f'<path d="M0,19H598M0,27H598" stroke="{ORO}" stroke-width="1.4"/>'
+    for m in (1, -1):
+        s += f'<g transform="translate(299 0) scale({m} 1)">'
+        s += f'<path d="M-5,27L-24,66L-13,61L-5,70L4,30Z" fill="#B3222A" {lin}/>'
+        s += f'<path d="M0,23C-18,0 -56,-2 -58,20C-59,42 -20,40 0,23Z" fill="{ROSSO}" {lin}/>'
+        s += f'<path d="M-8,21C-22,10 -40,9 -47,18" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="2" fill="none" stroke-linecap="round"/>'
+        s += "</g>"
+    s += f'<rect x="290" y="13" width="18" height="20" rx="5.5" fill="{ROSSO}" {lin}/>'
+    for x in (52, 128, 204, 394, 470, 546):
+        s += stella5(x, 49 if x in (128, 470) else 44, 5.5, fill=ORO)
+    scatta("festone_03", w, h, svg(w, h, s), colori=128)
+
+
+def divisore_03():
+    """Divisore della 03: un pacchetto regalo piatto tra due file di puntini (su bianco)."""
+    w, h = 518, 50
+    lin = f'stroke="{NOTTE}" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"'
+    s = '<path d="M40,27H222M296,27H478" stroke="#C58A1E" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="1 8"/>'
+    s += f'<rect x="246" y="22" width="26" height="20" rx="2" fill="{ROSSO}" {lin}/>'
+    s += f'<rect x="243" y="16" width="32" height="8" rx="2" fill="{ROSSO}" {lin}/>'
+    s += f'<path d="M259,16V42" stroke="{ORO}" stroke-width="4.6"/>'
+    s += f'<path d="M259,16C250,4 241,10 259,16C277,10 268,4 259,16Z" fill="{ORO}" {lin}/>'
+    scatta("divisore_03", w, h, svg(w, h, s), colori=64)
+
+
+def fondo_03():
+    """In fondo alla card della 03: la casa con la finestra accesa e due file di impronte sulla neve, grandi e piccole."""
+    w, h = 598, 150
+    rng = random.Random(9)
+    lin = f'stroke="{NOTTE}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"'
+    s = f'<rect width="{w}" height="{h}" fill="#FFFFFF"/>'
+    for _ in range(46):
+        s += f'<circle cx="{f(rng.uniform(0, w))}" cy="{f(rng.uniform(4, 84))}" r="{rng.choice([1.6, 2.0, 2.6])}" fill="#C9DCF3"/>'
+    s += '<path d="M-10,112Q150,92 300,106T610,98V160H-10Z" fill="#EAF1FA"/>'
+
+    def abete_p(x, base, hh):
+        o = ""
+        for k in range(3):
+            ty = base - hh + k * hh * 0.24
+            mezzo = hh * (0.20 + k * 0.10)
+            o += (f'<path d="M{f(x)},{f(ty)}L{f(x + mezzo)},{f(ty + hh * 0.42)}Q{f(x)},{f(ty + hh * 0.34)} {f(x - mezzo)},{f(ty + hh * 0.42)}Z" '
+                  f'fill="#1E7B5C" {lin}/>')
+        return f'<path d="M{f(x)},{f(base - hh * 0.1)}V{f(base)}" stroke="{NOTTE}" stroke-width="2.2" stroke-linecap="round"/>' + o
+
+    for x, b, hh in ((34, 110, 50), (92, 104, 36), (372, 100, 40), (566, 102, 52)):
+        s += abete_p(x, b, hh)
+    # la casa, a destra
+    cx, base = 470, 104
+    s += f'<rect x="{cx + 18}" y="{base - 78}" width="11" height="20" fill="#B3222A" {lin}/>'
+    s += f'<rect x="{cx - 38}" y="{base - 44}" width="76" height="44" fill="{CREMA_03}" {lin}/>'
+    s += f'<path d="M{cx - 48},{base - 42}L{cx},{base - 78}L{cx + 48},{base - 42}Z" fill="{ROSSO}" {lin}/>'
+    s += f'<path d="M{cx - 40},{base - 49}L{cx},{base - 79}L{cx + 40},{base - 49}Q{cx + 20},{base - 54} {cx},{base - 66}Q{cx - 20},{base - 54} {cx - 40},{base - 49}Z" fill="#FFFFFF" {lin}/>'
+    s += f'<rect x="{cx - 9}" y="{base - 28}" width="18" height="28" rx="2" fill="#1E7B5C" {lin}/>'
+    s += f'<circle cx="{cx + 4.5}" cy="{base - 13}" r="1.6" fill="{ORO}"/>'
+    for x0 in (cx - 31, cx + 15):
+        s += f'<rect x="{x0}" y="{base - 32}" width="16" height="16" rx="1.5" fill="{ORO}" {lin}/><path d="M{x0 + 8},{base - 32}V{base - 16}M{x0},{base - 24}H{x0 + 16}" stroke="{NOTTE}" stroke-width="1.2"/>'
+    s += '<path d="M-10,132Q160,112 320,128T610,120V160H-10Z" fill="#F4F8FC"/>'
+    # due file di impronte che arrivano alla porta: quelle grandi e, accanto, quelle piccole
+    p0, p1, p2 = (20, 138), (250, 142), (462, 110)
+    n = 13
+    for i in range(n):
+        t = (i + 0.5) / n
+        x, y, _ = bez(p0, p1, p2, t)
+        x2, y2, _ = bez(p0, p1, p2, min(1, t + 0.02))
+        ang = math.degrees(math.atan2(y2 - y, x2 - x))
+        k = 1.0 - 0.45 * t
+        lato = 3.2 * k if i % 2 else -3.2 * k
+        s += f'<ellipse cx="{f(x)}" cy="{f(y + lato)}" rx="{f(8 * k)}" ry="{f(3.4 * k)}" transform="rotate({f(ang)} {f(x)} {f(y + lato)})" fill="#A9BEDD"/>'
+    q0, q1, q2 = (30, 122), (240, 126), (454, 108)
+    n = 20
+    for i in range(n):
+        t = (i + 0.5) / n
+        x, y, _ = bez(q0, q1, q2, t)
+        x2, y2, _ = bez(q0, q1, q2, min(1, t + 0.02))
+        ang = math.degrees(math.atan2(y2 - y, x2 - x))
+        k = 1.0 - 0.45 * t
+        lato = 2.0 * k if i % 2 else -2.0 * k
+        s += f'<ellipse cx="{f(x)}" cy="{f(y + lato)}" rx="{f(4.4 * k)}" ry="{f(2.1 * k)}" transform="rotate({f(ang)} {f(x)} {f(y + lato)})" fill="#A9BEDD"/>'
+    scatta("fondo_03", w, h, svg(w, h, s), jpg=True)
+
+
+def icone_03():
+    """Le tre icone della card «Com'è il trattamento» (email 03): linea crema, sfondo trasparente."""
+    w = h = 44
+    st = f'stroke="{CREMA_02}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"'
+    # la piuma: tecniche dolci
+    scatta("icona_piuma", w, h, svg(w, h, f'<path d="M12,33C9,19 19,7 37,7C37,25 26,35 12,33Z" {st}/><path d="M7,38L27,17M17,28H25M21,23H30" {st}/>'))
+    # la mano: un lavoro fatto con le mani
+    scatta("icona_mano", w, h, svg(w, h, '<path d="M14,25V14a2.7,2.7 0 0 1 5.4,0V21V9.5a2.7,2.7 0 0 1 5.4,0V21V11a2.7,2.7 0 0 1 5.4,0V22V15.5a2.7,2.7 0 0 1 5.4,0V28'
+                                          f'Q35.6,39 25,39H23Q17,39 13.5,34L7.2,25.6a2.8,2.8 0 0 1 4.4,-3.4Z" {st}/>'))
+    # l'orologio: un'ora tutta per loro
+    scatta("icona_orologio", w, h, svg(w, h, f'<circle cx="22" cy="22" r="15" {st}/><path d="M22,12V22L29,26" {st}/>'))
+
+
+def scene_03():
+    """Le tre icone della card «Immagina il prossimo Natale» (email 03): linea verde abete, sfondo trasparente."""
+    w = h = 30
+    st = 'stroke="#14664A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"'
+    # il panettone
+    scatta("icona_panettone", w, h, svg(w, h, f'<path d="M6,14A9,9 0 0 1 24,14" {st}/><path d="M5,14H25L23,26H7Z" {st}/><path d="M11,14.5L12,25.5M15,14.5V25.5M19,14.5L18,25.5" stroke="#14664A" stroke-width="1.6" stroke-linecap="round"/>'))
+    # la sedia: alzarsi da tavola da soli
+    scatta("icona_sedia", w, h, svg(w, h, f'<path d="M9,4V26M9,16H22V26M9,9H14" {st}/>'))
+    # le impronte: due passi insieme
+    scatta("icona_passi", w, h, svg(w, h, '<ellipse cx="10" cy="15" rx="3.7" ry="5.4" fill="#14664A"/><circle cx="10" cy="24.5" r="2.5" fill="#14664A"/>'
+                                           '<ellipse cx="20.5" cy="8.5" rx="3.7" ry="5.4" fill="#14664A"/><circle cx="20.5" cy="18" r="2.5" fill="#14664A"/>'))
+
+
 TUTTE = {"festone_alto": festone_alto, "quattro_00": quattro_00, "testata_00": testata, "regalo": regalo, "agrifoglio": rametto,
          "divisore": divisore, "luminarie": luminarie, "bosco": bosco,
          "stellina_01": stellina_01,
          "testata_01": salotto_01, "festone_01": festone_01, "divisore_01": divisore_01,
          "paese_01": paese_01,
          "testata_02": porta_02, "festone_02": festone_02, "divisore_02": divisore_02,
-         "fondo_02": fondo_02, "icone_02": icone_02, "scene_02": scene_02}
+         "fondo_02": fondo_02, "icone_02": icone_02, "scene_02": scene_02,
+         "testata_03": passi_03, "festone_03": festone_03, "divisore_03": divisore_03,
+         "fondo_03": fondo_03, "icone_03": icone_03, "scene_03": scene_03}
 
 if __name__ == "__main__":
     filtro = sys.argv[1] if len(sys.argv) > 1 else ""
