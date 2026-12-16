@@ -292,7 +292,7 @@ def scatta(nome, w, h, corpo, trasparente=True, jpg=False, colori=None):
     """Fotografa il disegno (w×h punti) a doppia risoluzione e lo salva in img/."""
     os.makedirs(OUT, exist_ok=True)
     pagina = f"""<!DOCTYPE html><html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Montserrat:wght@400;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,600&family=Montserrat:wght@400;700;800;900&display=swap" rel="stylesheet">
 <style>html,body{{margin:0;padding:0;background:transparent;}}
 .tela{{position:relative;width:{w}px;height:{h}px;overflow:hidden;font-family:Montserrat,Arial,sans-serif;}}
 svg{{position:absolute;left:0;top:0;display:block;}}</style></head>
@@ -347,17 +347,19 @@ def festone_alto():
     scatta("festone_alto", w, h, svg(w, h, s), colori=255)
 
 
-# Il titolo dell'email 00.
-TITOLO_00 = (("Ti ricordi", "bianco", 40), ("chi preparava", "menta", 56), ("il Natale?", "menta", 56))
+# Il titolo dell'email 00 (dal 15/12/2026, con le parole della landing) e quello della 00 di prima, archiviata.
+TITOLO_00 = (("Mamma, papà e i nonni", "bianco", 30), ("si sono presi cura di te", "bianco", 30), ("tutta la vita.", "menta", 66))
+TITOLO_00_PRIMA = (("Ti ricordi", "bianco", 40), ("chi preparava", "menta", 56), ("il Natale?", "menta", 56))
 
 
-def testata(righe=TITOLO_00, nome="testata_00", corpo=66, alto=70, specchio=False, h=410):
+def testata(righe=TITOLO_00, nome="testata_00", corpo=66, alto=70, specchio=False, h=410, luna=486):
     """Notte di Natale: cielo, luminarie, montagne, paese innevato e il titolo.
 
     righe = le righe del titolo, ognuna (testo, "bianco" oppure "menta") oppure (testo, colore, grandezza);
     corpo = grandezza del carattere delle righe che non ne indicano una;
     alto = distanza del titolo dal bordo in alto;
     specchio = True gira la scena (luna e casa a sinistra, albero a destra): così ogni email ha la sua notte;
+    luna = centro della luna da sinistra (486 di base; più a destra se la prima riga del titolo è lunga);
     h = altezza della testata: il paesaggio è disegnato per 500 punti e sale di quanto serve (meno cielo, testata più bassa).
     """
     w = 568
@@ -378,8 +380,8 @@ def testata(righe=TITOLO_00, nome="testata_00", corpo=66, alto=70, specchio=Fals
                          (300, 74, 5, "#FFFFFF"), (520, 210, 4, "#FFFFFF"), (30, 190, 4, "#FFFFFF")]:
         s += stella(x, y, r, col, 0.95)
     # luna
-    s += '<circle cx="486" cy="86" r="46" fill="#FFF3C9" opacity=".20" filter="url(#sfoca8)"/>'
-    s += '<circle cx="486" cy="86" r="24" fill="#FFF6DA"/><circle cx="478" cy="80" r="4.5" fill="#F0E2B4" opacity=".8"/><circle cx="494" cy="94" r="3" fill="#F0E2B4" opacity=".8"/><circle cx="492" cy="78" r="2" fill="#F0E2B4" opacity=".7"/>'
+    s += f'<circle cx="{luna}" cy="86" r="46" fill="#FFF3C9" opacity=".20" filter="url(#sfoca8)"/>'
+    s += f'<circle cx="{luna}" cy="86" r="24" fill="#FFF6DA"/><circle cx="{luna - 8}" cy="80" r="4.5" fill="#F0E2B4" opacity=".8"/><circle cx="{luna + 8}" cy="94" r="3" fill="#F0E2B4" opacity=".8"/><circle cx="{luna + 6}" cy="78" r="2" fill="#F0E2B4" opacity=".7"/>'
 
     # montagne (da qui in giù il paesaggio sale di «su» punti)
     s += f'<g transform="translate(0 {-su})">'
@@ -446,6 +448,157 @@ def testata(righe=TITOLO_00, nome="testata_00", corpo=66, alto=70, specchio=Fals
     testo += "</div>"
     if specchio:
         s = f'<g transform="translate({w} 0) scale(-1 1)">{s}</g>'
+    scatta(nome, w, h, svg(w, h, s) + testo, jpg=True)
+
+
+def albero_landing(x, base, h, w):
+    """Albero di Natale come quello della landing: tre piani a triangolo, fili di lucine a puntini, palline colorate, stella d'oro."""
+    out = [f'<rect x="{f(x - w * 0.06)}" y="{f(base - h * 0.10)}" width="{f(w * 0.12)}" height="{f(h * 0.10)}" fill="#5A3A22"/>']
+    piani = [(0.06, 0.44, 0.46), (0.26, 0.70, 0.74), (0.50, 0.93, 1.0)]
+    colori = ["#E8434A", "#FFD27A", "#38BDF8", "#72FA93", "#FF8A8B"]
+    k = 0
+    sopra = []
+    for su, giu, larg in reversed(piani):
+        ty, by, hw = base - h + su * h, base - h + giu * h, w / 2 * larg
+        th = by - ty
+        out.append(f'<path d="M{f(x)},{f(ty)}L{f(x + hw)},{f(by)}L{f(x - hw)},{f(by)}Z" fill="#1F8255"/>')
+        out.append(f'<path d="M{f(x)},{f(ty)}L{f(x + hw)},{f(by)}L{f(x)},{f(by)}Z" fill="#12613D"/>')
+        # filo di lucine a puntini
+        ex, ey = hw * 0.80, by - th * 0.20
+        sopra.append(f'<path d="M{f(x - ex)},{f(ey)}Q{f(x)},{f(by + th * 0.10)} {f(x + ex)},{f(ey)}" stroke="#FFD27A" stroke-width="2.3" stroke-dasharray="0.1 5.6" stroke-linecap="round" fill="none"/>')
+        # palline
+        n = 2 + round(larg * 3)
+        for i in range(n):
+            t = (i + 0.5) / n
+            px = x - hw * 0.62 + t * hw * 1.24
+            py = by - th * 0.40 + abs(t - 0.5) * th * 0.10
+            col = colori[k % len(colori)]
+            k += 1
+            sopra.append(f'<circle cx="{f(px)}" cy="{f(py)}" r="{f(w * 0.060)}" fill="{col}" opacity=".45" filter="url(#sfoca2)"/><circle cx="{f(px)}" cy="{f(py)}" r="{f(w * 0.036)}" fill="{col}"/>')
+    out += sopra
+    cy = base - h + 0.04 * h
+    out.append(f'<circle cx="{f(x)}" cy="{f(cy)}" r="{f(w * 0.26)}" fill="#FFD27A" opacity=".55" filter="url(#sfoca8)"/>')
+    out.append(stella5(x, cy, w * 0.17))
+    return "".join(out)
+
+
+def busta(x, y, w, h, rot=0):
+    """Busta color crema con il cuore rosso: la lettera di auguri che accompagna il regalo."""
+    g = f'<g transform="translate({f(x)} {f(y)}) rotate({rot})" filter="url(#ombra)">'
+    g += f'<rect x="0" y="0" width="{f(w)}" height="{f(h)}" rx="3.5" fill="#FBF6EE" stroke="#E6D3AC" stroke-width="1"/>'
+    g += f'<path d="M1,{f(h - 1)}L{f(w * 0.5)},{f(h * 0.48)}L{f(w - 1)},{f(h - 1)}" fill="none" stroke="#E6D3AC" stroke-width="1"/>'
+    g += f'<path d="M1,1.5L{f(w * 0.5)},{f(h * 0.60)}L{f(w - 1)},1.5Z" fill="#F3E9D8" stroke="#E2CDA2" stroke-width="1" stroke-linejoin="round"/>'
+    s = h * 0.17
+    g += f'<g transform="translate({f(w * 0.5)} {f(h * 0.56)})"><path d="M0,{f(s * 0.95)}C{f(-s * 1.35)},{f(-s * 0.05)} {f(-s * 0.62)},{f(-s * 1.05)} 0,{f(-s * 0.32)}C{f(s * 0.62)},{f(-s * 1.05)} {f(s * 1.35)},{f(-s * 0.05)} 0,{f(s * 0.95)}Z" fill="#E8434A"/></g>'
+    return g + "</g>"
+
+
+def testata_regalo(righe=TITOLO_00, nome="testata_00", h=410):
+    """Testata della 00 nello stile della landing /natale-2026: notte blu, luminarie, palline appese,
+    ultima riga del titolo in oro corsivo, e sotto la scena dell'offerta: il regalo con il cartellino
+    «Per tutto, grazie.», la busta della lettera di auguri e l'albero con la stella."""
+    w = 568
+    rng = random.Random(26)
+    s = ""
+    s += """<linearGradient id="cielo-r" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#001A3D"/><stop offset=".5" stop-color="#002552"/><stop offset="1" stop-color="#0B3F86"/></linearGradient>
+<linearGradient id="scatola-r" x1="0" x2="1"><stop offset="0" stop-color="#EE4A50"/><stop offset=".6" stop-color="#D2303A"/><stop offset="1" stop-color="#A51D24"/></linearGradient>
+<linearGradient id="coperchio-r" x1="0" x2="1"><stop offset="0" stop-color="#F66066"/><stop offset=".6" stop-color="#DF3A42"/><stop offset="1" stop-color="#B3222A"/></linearGradient>
+<linearGradient id="carta-r" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#FFFDF8"/><stop offset="1" stop-color="#F3E9D8"/></linearGradient>"""
+    s += f'<rect width="{w}" height="{h}" fill="url(#cielo-r)"/>'
+    # aurora, come nella landing
+    s += '<ellipse cx="120" cy="150" rx="190" ry="70" fill="#72FA93" opacity=".10" filter="url(#sfoca30)"/>'
+    s += '<ellipse cx="460" cy="120" rx="170" ry="60" fill="#38BDF8" opacity=".12" filter="url(#sfoca30)"/>'
+    # stelle
+    for _ in range(80):
+        x, y = rng.uniform(0, w), rng.uniform(0, 300)
+        s += f'<circle cx="{f(x)}" cy="{f(y)}" r="{rng.choice([0.6, 0.8, 1.0, 1.3]):.1f}" fill="#FFFFFF" opacity="{rng.uniform(0.2, 0.8):.2f}"/>'
+    for x, y, r, col in [(74, 84, 6, "#FFFFFF"), (500, 208, 6, ORO), (40, 232, 5, ORO), (284, 50, 4, "#FFFFFF"), (538, 250, 4, "#FFFFFF")]:
+        s += stella(x, y, r, col, 0.9)
+
+    # colline lontane e abeti in controluce
+    s += '<path d="M-10,352Q130,312 290,338T578,322L578,420L-10,420Z" fill="#0A2F6B"/>'
+    for x, b, hh in [(222, 338, 30), (244, 340, 40), (452, 334, 34), (476, 332, 46), (548, 330, 36), (18, 344, 34)]:
+        s += abete(x, b, hh, hh * 0.56, piani=3, grad="g-abete-lontano", neve=False)
+    # luce calda dietro il regalo
+    s += '<ellipse cx="318" cy="322" rx="150" ry="64" fill="#FFD27A" opacity=".20" filter="url(#sfoca30)"/>'
+    # neve
+    s += '<path d="M-10,372Q140,346 300,364T578,356L578,420L-10,420Z" fill="url(#g-neve)"/>'
+
+    # albero con la stella, a sinistra
+    s += '<ellipse cx="106" cy="382" rx="70" ry="8" fill="#7FA6DC" opacity=".5" filter="url(#sfoca4)"/>'
+    s += albero_landing(106, 384, 168, 124)
+    s += pacchetto(44, 390, 38, 28, "#E5AC4A", nastro="url(#g-fiocco)")
+    s += pacchetto(170, 392, 34, 26, "#1E7B5C")
+
+    # il regalo grande
+    bx, base, k = 318, 392, 1.0
+    s += f'<ellipse cx="{bx}" cy="{base - 2}" rx="78" ry="9" fill="#5F86C2" opacity=".55" filter="url(#sfoca4)"/>'
+    s += f'<g transform="translate({bx - 100 * k} {base - 172 * k}) scale({k})">'
+    s += '<rect x="44" y="92" width="112" height="80" rx="7" fill="url(#scatola-r)"/>'
+    for x, y in [(60, 112), (76, 142), (62, 160), (132, 116), (144, 146), (124, 160), (82, 104), (140, 100)]:
+        s += stella(x, y, 4, "#FFFFFF", 0.28)
+    s += '<rect x="44" y="92" width="112" height="12" fill="#7C1118" opacity=".35"/>'
+    s += '<rect x="88" y="92" width="24" height="80" fill="url(#g-oro)"/>'
+    s += '<rect x="36" y="68" width="128" height="30" rx="7" fill="url(#coperchio-r)"/>'
+    s += '<rect x="86" y="68" width="28" height="30" fill="url(#g-oro)"/>'
+    s += '<rect x="40" y="71" width="120" height="3" rx="1.5" fill="#FFFFFF" opacity=".28"/>'
+    s += fiocco(100, 62, 1.2, oro=True)
+    s += "</g>"
+    # la busta della lettera, appoggiata al regalo
+    s += busta(214, 340, 62, 42, rot=-9)
+
+    # cartellino del regalo, come quello della landing
+    tx, ty = 404, 262
+    s += f'<path d="M{bx + 6},{base - 110}Q{tx - 22},{ty + 4} {tx + 14},{ty + 30}" stroke="#E5AC4A" stroke-width="1.5" fill="none"/>'
+    s += f'<g transform="translate({tx} {ty}) rotate(-6)" filter="url(#ombra)">'
+    s += '<path d="M14,0H140Q148,0 148,8V54Q148,62 140,62H14L0,31Z" fill="url(#carta-r)" stroke="#E6D3AC" stroke-width="1"/>'
+    s += '<path d="M17,5H139Q143,5 143,9V53Q143,57 139,57H17L6,31Z" fill="none" stroke="#E5AC4A" stroke-width="1" stroke-dasharray="2 3" opacity=".8"/>'
+    s += '<circle cx="17" cy="31" r="5" fill="#002552"/><circle cx="17" cy="31" r="5" fill="none" stroke="#E5AC4A" stroke-width="2"/>'
+    s += '<text x="34" y="25" font-family="Caveat, cursive" font-weight="700" font-size="21" fill="#E8434A">Per tutto,</text>'
+    s += '<text x="33" y="50" font-family="Fraunces, Georgia, serif" font-style="italic" font-weight="600" font-size="27" letter-spacing="-0.5" fill="#002552">grazie.</text>'
+    s += "</g>"
+    s += pacchetto(520, 392, 40, 30, "#1D4C93", nastro="url(#g-oro)")
+    for x, y, r, col in [(256, 300, 7, ORO), (392, 356, 6, ORO), (240, 262, 4, "#FFFFFF"), (372, 246, 5, ORO)]:
+        s += stella(x, y, r, col, 0.95)
+    # neve in primo piano
+    s += '<path d="M-10,398Q170,384 340,396T578,390L578,420L-10,420Z" fill="#FFFFFF"/>'
+
+    # luminarie in alto
+    fili = [((-10, 2), (142, 66), (284, 8)), ((284, 8), (426, 66), (578, 2))]
+    for p0, p1, p2 in fili:
+        s += f'<path d="M{p0[0]},{p0[1]}Q{p1[0]},{p1[1]} {p2[0]},{p2[1]}" stroke="#2D5A4A" stroke-width="1.5" fill="none"/>'
+    colori = ["#FFD27A", "#E8434A", MENTA, "#FFFFFF", "#38BDF8"]
+    i = 0
+    for p0, p1, p2 in fili:
+        for q in range(1, 10):
+            x, y, a = bez(p0, p1, p2, q / 10)
+            col = colori[i % len(colori)]
+            i += 1
+            s += f'<circle cx="{f(x)}" cy="{f(y + 9)}" r="12" fill="{col}" opacity=".5" filter="url(#sfoca4)"/>'
+            s += f'<rect x="{f(x - 2.2)}" y="{f(y - 0.5)}" width="4.4" height="4.6" rx="1" fill="#2B426E"/>'
+            s += f'<ellipse cx="{f(x)}" cy="{f(y + 9.5)}" rx="4.2" ry="6" fill="{col}"/><ellipse cx="{f(x - 1.3)}" cy="{f(y + 7.5)}" rx="1.2" ry="2.2" fill="#FFFFFF" opacity=".8"/>'
+    # palline appese, ai lati del titolo
+    s += pallina(30, 132, 13, "rosso", filo_da=14, alone="#E8434A")
+    s += pallina(540, 150, 11, "oro", filo_da=12, alone="#FFD27A")
+    s += pallina(512, 92, 8, "menta", filo_da=22)
+    # neve che cade
+    for _ in range(40):
+        x, y, r = rng.uniform(0, w), rng.uniform(40, h - 40), rng.choice([1.4, 1.8, 2.2, 2.8, 3.4])
+        filtro = ' filter="url(#sfoca2)"' if r > 2.5 else ""
+        s += f'<circle cx="{f(x)}" cy="{f(y)}" r="{r}" fill="#FFFFFF" opacity="{rng.uniform(0.4, 0.9):.2f}"{filtro}/>'
+
+    # titolo: le prime righe bianche, l'ultima in oro corsivo come nella landing
+    ombra_b = "0 2px 0 rgba(0,26,61,.7), 0 10px 24px rgba(0,15,43,.65)"
+    testo = f'<div style="position:absolute;left:0;top:64px;width:{w}px;text-align:center;">'
+    for riga, colore, *resto in righe:
+        if colore == "bianco":
+            testo += (f'<div style="font-size:31px;line-height:35px;font-weight:900;letter-spacing:-1.1px;white-space:nowrap;'
+                      f'color:#F6F7FA;text-shadow:{ombra_b};">{riga}</div>')
+        else:
+            testo += (f'<div style="margin-top:2px;font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:600;font-size:66px;line-height:72px;'
+                      f'letter-spacing:-1px;white-space:nowrap;color:#FFD27A;'
+                      f'text-shadow:0 2px 0 rgba(120,74,8,.55), 0 0 34px rgba(255,210,122,.38), 0 12px 26px rgba(0,15,43,.6);">{riga}</div>')
+    testo += "</div>"
     scatta(nome, w, h, svg(w, h, s) + testo, jpg=True)
 
 
@@ -1291,7 +1444,7 @@ def scene_03():
                                            '<ellipse cx="20.5" cy="8.5" rx="3.7" ry="5.4" fill="#14664A"/><circle cx="20.5" cy="18" r="2.5" fill="#14664A"/>'))
 
 
-TUTTE = {"festone_alto": festone_alto, "quattro_00": quattro_00, "testata_00": testata, "regalo": regalo, "agrifoglio": rametto,
+TUTTE = {"festone_alto": festone_alto, "quattro_00": quattro_00, "testata_00": testata_regalo, "testata_00_paese": lambda: testata(luna=520, nome="testata_00_paese"), "testata_00_prima": lambda: testata(TITOLO_00_PRIMA, nome="testata_00_prima"), "regalo": regalo, "agrifoglio": rametto,
          "divisore": divisore, "luminarie": luminarie, "bosco": bosco,
          "stellina_01": stellina_01,
          "testata_01": salotto_01, "festone_01": festone_01, "divisore_01": divisore_01,

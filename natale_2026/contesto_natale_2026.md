@@ -2,6 +2,8 @@
 
 Studio Mobilitas è uno studio osteopatico con più osteopati. Questo documento è il contesto fisso della sequenza email E0–E5. Per ogni email arrivano a parte il copy definitivo, la struttura e il brief: il copy approvato si usa così com'è, senza riscriverlo. Se il copy di un'email e questo documento divergono, vale il copy dell'email.
 
+> **Cambio di strategia del 15/12/2026.** Per ora le email sono tre, con sole leve positive (amore, famiglia, gratitudine: «prenderci cura di chi si è sempre preso cura di noi»), senza le leve sul problema (la caduta, la schiena più curva). La 00 parte tra mercoledì 16 e giovedì 17 dicembre e annuncia l'email con l'offerta di sabato 19 dicembre. Target e posizionamento restano quelli descritti qui sotto; la sequenza della sezione 8 e le email in `serie_precedente/` non sono più in uso.
+
 ## 1. L'offerta
 
 | Voce | Dettaglio |

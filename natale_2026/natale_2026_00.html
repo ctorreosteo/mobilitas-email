@@ -8,18 +8,24 @@
 <meta name="format-detection" content="telephone=no, date=no, address=no, email=no, url=no">
 <meta name="color-scheme" content="light only">
 <meta name="supported-color-schemes" content="light">
-<title>Ti ricordi chi preparava il Natale?</title>
+<title>Si sono presi cura di te tutta la vita</title>
 <!--
-  NATALE 2026 · E0 · invio sabato 12 dicembre 2026 (E1 il giorno dopo, E2 il giorno dopo ancora; poi una ogni due giorni fino a E4)
-  Oggetto:     Ti ricordi chi preparava il Natale?
-  Alternativi: Da bambini il Natale lo trovavamo già pronto · Chi pensava a tutto, a Natale?
-  Scartato:    «A Natale qualcuno farà finta di stare bene» (troppo da vendita: l'aggancio deve partire da lontano, dalla famiglia)
-  Preheader:   Ti è venuto in mente qualcuno, vero? Ti scriviamo quattro email che parlano di famiglia e di Natale: la prima arriva domani.
+  NATALE 2026 · NUOVA SERIE (3 email, leve positive) · 00 · presentazione
+  Invio tra mercoledì 16 e giovedì 17 dicembre 2026. Annuncia l'email con l'offerta di sabato 19 dicembre.
+  Oggetto:     Si sono presi cura di te tutta la vita
+  Alternativi: Quest’anno tocca a te · Mamma, papà e i nonni si sono presi cura di te tutta la vita
+  Di prima:    Ti ricordi chi preparava il Natale?
+  Preheader:   Mamma, papà, i nonni. Quest’anno tocca a te ricambiare: sabato 19 dicembre ti presentiamo il regalo pensato per loro.
 
-  DA COMPILARE PRIMA DELL'INVIO (cerca le parentesi quadre):
+  Messaggio: prenderci cura di chi si è preso cura di noi tutta la vita (mamma, papà, i nonni), con le parole
+  della landing /natale-2026 («Il regalo per chi si è preso cura di te tutta la vita», «Quest'anno ricambi tu»). Solo leve positive:
+  amore, famiglia, gratitudine. Non dice che cos'è il regalo, né il prezzo: lo presenta l'email di sabato 19.
+  La data «sabato 19 dicembre» è nella card e nel preheader, «sabato» anche nell'open loop: se cambia, cercare «abato».
+
+  DA COMPILARE PRIMA DELL'INVIO:
   1. *|UNSUB|*             link di disiscrizione: da verificare con un invio di prova.
   2. src="img/...          le illustrazioni di Natale sono nella cartella img/ (le disegna grafiche.py).
-                           Prima dell'invio vanno caricate online e ogni src="img/ va sostituito con l'indirizzo pubblico.
+                           Per l'invio si usa il file di da_incollare/ (pubblica.py), che ha già gli indirizzi pubblici.
 -->
 <!--[if !mso]><!-->
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800;900&amp;display=swap" rel="stylesheet">
@@ -65,11 +71,12 @@
     .btn-txt { padding-right: 6px !important; }
     .btn-t { font-size: 16px !important; line-height: 20px !important; letter-spacing: -0.3px !important; }
     .loop-t { font-size: 21px !important; }
+    .big-q { font-size: 23px !important; line-height: 29px !important; }
   }
 </style>
 </head>
 <body style="margin:0; padding:0; width:100%; background-color:#EEF2F7;">
-<div style="display:none; font-size:1px; line-height:1px; max-height:0; max-width:0; opacity:0; overflow:hidden; mso-hide:all; color:#EEF2F7;">Ti è venuto in mente qualcuno, vero? Ti scriviamo quattro email che parlano di famiglia e di Natale: la prima arriva domani.&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;</div>
+<div style="display:none; font-size:1px; line-height:1px; max-height:0; max-width:0; opacity:0; overflow:hidden; mso-hide:all; color:#EEF2F7;">Mamma, papà, i nonni. Quest’anno tocca a te ricambiare: sabato 19 dicembre ti presentiamo il regalo pensato per loro.&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;</div>
 <div role="article" aria-roledescription="email" lang="it" style="background-color:#EEF2F7;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%; background-color:#EEF2F7;">
   <tr>
@@ -92,18 +99,18 @@
           </td>
         </tr>
 
-        <!-- 1. TESTATA · l'aggancio: la frase chiave dell'email dentro la notte di Natale (illustrazione) -->
+        <!-- 1. TESTATA · l'aggancio: la frase chiave dell'email nello stile della landing /natale-2026 (notte blu, ultima riga in oro corsivo) con la scena dell'offerta: il regalo, il cartellino «Per tutto, grazie.», la busta della lettera, l'albero (illustrazione: grafiche.py testata_00) -->
         <tr>
           <td class="hero-pad" style="padding:0 16px;">
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#002552" style="width:100%; background-color:#002552; border-radius:18px; box-shadow:0 36px 64px -26px rgba(0,37,82,0.7), 0 14px 28px -14px rgba(0,37,82,0.5);">
               <tr>
                 <td style="padding:0; font-size:0; line-height:0;">
-                  <img src="img/testata_00.jpg" width="566" alt="Ti ricordi chi preparava il Natale?" style="display:block; width:100%; max-width:566px; height:auto; border:0; border-radius:18px 18px 0 0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:34px; line-height:1.2; font-weight:900; color:#FFFFFF; text-align:center;">
+                  <img src="img/testata_00.jpg" width="566" alt="Mamma, papà e i nonni si sono presi cura di te tutta la vita." style="display:block; width:100%; max-width:566px; height:auto; border:0; border-radius:18px 18px 0 0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:34px; line-height:1.2; font-weight:900; color:#FFFFFF; text-align:center;">
                 </td>
               </tr>
               <tr>
                 <td class="strip-pad" align="center" bgcolor="#C8242B" style="padding:15px 14px 16px 14px; border-radius:0 0 18px 18px; background-color:#C8242B; background-image:linear-gradient(180deg, #DC3D44 0%, #B3222A 100%);">
-                  <p class="hero-sub" style="margin:0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:17px; line-height:1.45; font-weight:800; letter-spacing:-0.2px; color:#FFFFFF; text-align:center;">Ti è venuto in&nbsp;mente<br class="m-br"> qualcuno,&nbsp;vero?</p>
+                  <p class="hero-sub" style="margin:0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:17px; line-height:1.45; font-weight:800; letter-spacing:-0.2px; color:#FFFFFF; text-align:center;">Quest’anno tocca a&nbsp;te.</p>
                 </td>
               </tr>
             </table>
@@ -118,58 +125,40 @@
               <!-- Saluto -->
               <tr><td style="padding:0;"><p style="margin:0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:16px; line-height:1.7; color:#002552;">{{nome|Ciao}},</p></td></tr>
 
-              <!-- 2. APERTURA · da lontano, ma generale (niente scene che non tutti hanno vissuto): da bambini il Natale era già pronto, con amore; poi la tavola di oggi -->
+              <!-- 2. APERTURA · da lontano, dal ricordo: da bambini il Natale era già pronto, con amore; erano mamma, papà e i nonni, e lo fanno ancora -->
               <tr><td style="padding:18px 0 0 0;"><p style="margin:0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:16px; line-height:1.7; color:#002552;">quando eravamo bambini, il&nbsp;Natale<br>lo trovavamo già&nbsp;pronto,<br>perché c’era sempre&nbsp;qualcuno<br>che pensava a tutto con&nbsp;amore,<br>solo per vederci&nbsp;felici.</p></td></tr>
-              <tr><td style="padding:18px 0 0 0;"><p style="margin:0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:16px; line-height:1.7; color:#002552;">Oggi i grandi siamo&nbsp;noi,<br>ma ogni anno ci ritroviamo&nbsp;ancora<br>tutti intorno alla stessa&nbsp;tavola,<br>ognuno al suo solito&nbsp;posto.</p></td></tr>
-              <tr><td style="padding:18px 0 0 0;"><p style="margin:0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:16px; line-height:1.7; color:#002552;">C’è chi non si siede mai,&nbsp;perché<br>pensa prima a tutti gli&nbsp;altri<br>(«Ma non hai mangiato&nbsp;niente!»),<br>e c’è chi racconta la solita&nbsp;storia,<br>mentre tu ridi come la prima&nbsp;volta.</p></td></tr>
+              <tr><td style="padding:18px 0 0 0;"><p style="margin:0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:16px; line-height:1.7; color:#002552;">Erano mamma, papà e i&nbsp;nonni,<br>che ancora oggi, a&nbsp;tavola,<br>non si siedono&nbsp;mai<br>perché pensano prima agli&nbsp;altri.</p></td></tr>
 
-              <!-- 3. IL SEME DEL PROBLEMA · con l'open loop «Quest'anno no», che porta alle quattro email -->
-              <tr><td style="padding:18px 0 0 0;"><p style="margin:0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:16px; line-height:1.7; color:#002552;">Eppure, da un Natale&nbsp;all’altro,<br><strong style="font-weight:800;">qualcosa&nbsp;cambia.</strong><br>Te ne accorgi proprio quel&nbsp;giorno,<br>quando li rivedi seduti a&nbsp;tavola.<br>Però è un giorno di&nbsp;festa,<br>e così non dici niente a&nbsp;nessuno.<br><strong style="font-weight:800;">Quest’anno, invece, ne&nbsp;parliamo.</strong></p></td></tr>
-
-              <!-- 4. LA PROMESSA · quattro email; la prima arriva domani (non si dice ogni quanto arrivano le altre) -->
-              <tr><td style="padding:18px 0 0 0;"><p style="margin:0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:16px; line-height:1.7; color:#002552;">Ti scriviamo quattro&nbsp;email,<br>e <strong style="font-weight:800;">la prima arriva&nbsp;domani.</strong></p></td></tr>
-              <tr><td style="padding:18px 0 0 0;"><p style="margin:0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:16px; line-height:1.7; color:#002552;">Parlano di famiglia, di&nbsp;feste<br>passate insieme e del&nbsp;bene<br>che vogliamo a chi ci ha&nbsp;cresciuto.</p></td></tr>
-
-              <!-- Le quattro email, senza date e senza titoli: quattro buste con il sigillo numerato (la prima «DOMANI», l'ultima con il fiocco del regalo) -->
+              <!-- 3. IL MESSAGGIO · la frase chiave della serie, con le parole della landing («Quest'anno tocca a te prenderti cura di lui») -->
               <tr>
-                <td style="padding:28px 0 0 0;">
-                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;">
+                <td style="padding:22px 0 0 0;">
+                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#FFF8E8" style="width:100%; background-color:#FFF8E8; border:1px solid #F1DCA6; border-radius:18px;">
                     <tr>
-                      <td class="card" bgcolor="#FFFFFF" style="padding:22px 24px 18px 24px; background-color:#FFFFFF; border:1px solid #E3EAF2; border-radius:22px; box-shadow:0 18px 40px -28px rgba(0,37,82,0.45);">
-                        <table role="presentation" cellpadding="0" cellspacing="0" border="0">
-                          <tr>
-                            <td width="22" valign="middle" style="width:22px; padding-right:10px;"><div style="height:2px; line-height:2px; font-size:0; background-color:#72FA93; border-radius:2px;">&nbsp;</div></td>
-                            <td valign="middle" style="font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:10px; line-height:14px; font-weight:800; letter-spacing:2.4px; color:#002552;">LE QUATTRO EMAIL</td>
-                          </tr>
-                        </table>
-                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;">
-                          <tr>
-                            <td align="center" style="padding:14px 0 0 0; font-size:0; line-height:0;">
-                              <img src="img/quattro_00.png" width="440" alt="Quattro email: la prima arriva domani." style="display:block; width:100%; max-width:440px; height:auto; border:0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:14px; line-height:1.5; font-weight:700; color:#002552; text-align:center;">
-                            </td>
-                          </tr>
-                        </table>
+                      <td class="card" align="center" style="padding:18px 22px 20px 22px;">
+                        <p style="margin:0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:14px; line-height:1.6; color:#002552; text-align:center;">Quest’anno, per una&nbsp;volta,</p>
+                        <p class="big-q" style="margin:4px 0 0 0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:30px; line-height:36px; font-weight:900; letter-spacing:-0.7px; color:#002552; text-align:center;">tocca a&nbsp;noi<br><span style="color:#C8242B;">prenderci cura di&nbsp;loro.</span></p>
+                        <p style="margin:8px 0 0 0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:16px; line-height:1.5; font-weight:700; color:#002552; text-align:center;">È il nostro modo di dire&nbsp;grazie.</p>
                       </td>
                     </tr>
                   </table>
                 </td>
               </tr>
 
-              <!-- 5. IDENTIFICAZIONE · il protagonista è il genitore di chi legge -->
-              <tr><td style="padding:28px 0 0 0;"><p style="margin:0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:16px; line-height:1.7; color:#002552;">Forse, leggendo, ti verrà in&nbsp;mente<br>una persona a cui vuoi&nbsp;bene.</p></td></tr>
-
-              <!-- 6. IL SEME DELL'OFFERTA · il regalo riservato ai pazienti, senza dire cos'è (card compatta) -->
+              <!-- 4. L'ANNUNCIO · il regalo per genitori e nonni («Non chiedi tanto. Solo di vederli stare bene, accanto a te.» è la frase della landing) e la data dell'email con l'offerta (la data è testo, si cambia qui) -->
+              <tr><td style="padding:26px 0 0 0;"><p style="margin:0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:16px; line-height:1.7; color:#002552;">Per farlo abbiamo&nbsp;preparato<br><strong style="font-weight:800;">un regalo di&nbsp;Natale</strong><br>per genitori e&nbsp;nonni.</p></td></tr>
+              <tr><td style="padding:14px 0 0 0;"><p style="margin:0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:16px; line-height:1.7; color:#002552;">Perché in fondo non chiedi&nbsp;tanto:<br><strong style="font-weight:800;">solo di vederli stare&nbsp;bene,<br>accanto a&nbsp;te.</strong></p></td></tr>
               <tr>
                 <td style="padding:24px 0 0 0;">
                   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;">
                     <tr>
-                      <td bgcolor="#FFF8E8" style="padding:10px 18px 10px 10px; background-color:#FFF8E8; border:1px solid #F1DCA6; border-radius:18px;">
+                      <td bgcolor="#FFFFFF" style="padding:14px 18px 14px 12px; background-color:#FFFFFF; border:1px solid #E3EAF2; border-radius:20px; box-shadow:0 18px 40px -28px rgba(0,37,82,0.45);">
                         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;">
                           <tr>
-                            <td valign="middle" width="64" style="width:64px; padding-right:12px; font-size:0; line-height:0;"><img src="img/regalo.png" width="64" alt="Un pacchetto regalo" style="display:block; width:64px; height:auto; border:0;"></td>
+                            <td valign="middle" width="72" style="width:72px; padding-right:12px; font-size:0; line-height:0;"><img src="img/regalo.png" width="72" alt="Un pacchetto regalo" style="display:block; width:72px; height:auto; border:0;"></td>
                             <td valign="middle" align="left">
-                              <p style="margin:0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:17px; line-height:1.35; color:#002552;">E alla fine <strong style="font-weight:900; letter-spacing:-0.2px;">c’è&nbsp;un&nbsp;regalo</strong></p>
-                              <p style="margin:3px 0 0 0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:14px; line-height:1.55; color:#002552;">che possono fare <strong style="font-weight:800;">solo <span style="background-image:linear-gradient(100deg, rgba(114,250,147,0.9) 10%, rgba(56,189,248,0.55) 95%); background-size:100% 36%; background-position:0 90%; background-repeat:no-repeat;">i&nbsp;nostri&nbsp;pazienti</span></strong>, come&nbsp;te.</p>
+                              <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="#C8242B" style="padding:5px 11px 5px 12px; background-color:#C8242B; background-image:linear-gradient(180deg, #DC3D44 0%, #B3222A 100%); border-radius:999px; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:10px; line-height:14px; font-weight:900; letter-spacing:1.8px; color:#FFFFFF; white-space:nowrap;">SABATO 19&nbsp;DICEMBRE</td></tr></table>
+                              <p style="margin:8px 0 0 0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:17px; line-height:1.35; color:#002552;">Ti arriva l’email<br class="m-br"> <strong style="font-weight:900; letter-spacing:-0.2px;">con&nbsp;la&nbsp;nostra&nbsp;offerta.</strong></p>
+                              <p style="margin:4px 0 0 0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:14px; line-height:1.55; color:#002552;">È riservata <strong style="font-weight:800;"><span style="background-image:linear-gradient(100deg, rgba(114,250,147,0.9) 10%, rgba(56,189,248,0.55) 95%); background-size:100% 36%; background-position:0 90%; background-repeat:no-repeat;">ai&nbsp;nostri&nbsp;pazienti</span></strong>, come&nbsp;te.</p>
                             </td>
                           </tr>
                         </table>
@@ -186,15 +175,15 @@
                 </td>
               </tr>
 
-              <!-- 7. OPEN LOOP · il ponte verso la prima email (ultima cosa letta: niente firma, lo studio è nel footer) -->
+              <!-- 5. OPEN LOOP · il ponte verso l'email di sabato: pensa a chi ti vuole bene da sempre (ultima cosa letta: niente firma, lo studio è nel footer) -->
               <tr>
                 <td style="padding:26px 0 0 0;">
                   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;">
                     <tr>
                       <td width="4" bgcolor="#72FA93" style="width:4px; background-color:#72FA93; border-radius:4px; font-size:0; line-height:0;">&nbsp;</td>
                       <td style="padding:2px 0 2px 18px;">
-                        <p class="loop-t" style="margin:0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:22px; line-height:1.3; font-weight:900; letter-spacing:-0.4px; color:#002552;">Partiamo&nbsp;da<br class="m-br"> <span style="background-image:linear-gradient(100deg, rgba(114,250,147,0.9) 10%, rgba(56,189,248,0.55) 95%); background-size:100% 36%; background-position:0 90%; background-repeat:no-repeat;">una foto di&nbsp;famiglia.</span></p>
-                        <p style="margin:10px 0 0 0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:16px; line-height:1.7; color:#002552;">Di quelle che si&nbsp;fanno a&nbsp;Natale,<br>tutti stretti e&nbsp;sorridenti.<br><strong style="font-weight:800;">Dentro c’è una&nbsp;cosa<br class="m-br"> che&nbsp;vediamo&nbsp;tutti,<br>ma che nessuno dice&nbsp;mai.</strong></p>
+                        <p class="loop-t" style="margin:0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:22px; line-height:1.3; font-weight:900; letter-spacing:-0.4px; color:#002552;">Intanto pensa a&nbsp;chi<br><span style="background-image:linear-gradient(100deg, rgba(114,250,147,0.9) 10%, rgba(56,189,248,0.55) 95%); background-size:100% 36%; background-position:0 90%; background-repeat:no-repeat;">ti vuole bene da&nbsp;sempre.</span></p>
+                        <p style="margin:10px 0 0 0; font-family:Montserrat, Arial, Helvetica, sans-serif; font-size:16px; line-height:1.7; color:#002552;">Sabato ti&nbsp;diciamo<br class="m-br"> <strong style="font-weight:800;">come puoi dirgli&nbsp;grazie.</strong></p>
                       </td>
                     </tr>
                   </table>
