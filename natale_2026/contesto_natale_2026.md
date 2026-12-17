@@ -14,11 +14,11 @@ Studio Mobilitas è uno studio osteopatico con più osteopati. Questo documento 
 | Chi riceve | Persone di 75 anni o più mai state pazienti dello studio |
 | Regalo per due | Massimo 2 persone 75+, 2 trattamenti a testa (prima visita + visita successiva), sempre 199€ in totale |
 | Validità | Trattamenti utilizzabili fino al 31/12/2027 |
-| Scadenza acquisto | Mercoledì 23/12/2026 alle 23:59 |
-| Dedica | Entro il 23/12 alle 14:00 a studio@studiomobilitas.it; senza dedica arriva una lettera di auguri standard |
+| Scadenza acquisto | Domenica 20/12/2026 alle 23:59 (dalla landing pubblicata il 17/12/2026; prima era mercoledì 23/12) |
+| Dedica | Entro martedì 22/12 alle 14:00 a studio@studiomobilitas.it (dalla landing del 17/12/2026); senza dedica arriva una lettera di auguri standard |
 | Lettera | Solo digitale: lo studio la invia via email, chi regala la stampa e la mette sotto l'albero |
 | Come si compra | Sulla landing, in studio o con bonifico |
-| Prenotazione | Al checkout si sceglie se prenota chi regala (a nome del 75+) o se il 75+ è autonomo. Dal 27/12 parte un WhatsApp automatico per prenotare |
+| Prenotazione | Al checkout si sceglie se prenota chi regala (a nome del 75+) o se il 75+ è autonomo. Da lunedì 4/1/2027 lo studio contatta chi prenota (dalla landing del 17/12/2026; prima era dal 27/12) |
 | Riservatezza | Chi paga non riceve informazioni cliniche su chi è trattato |
 | Nome | Nessun nome commerciale: “il regalo” o “la Gift Card” |
 | Obiettivo | 12.000€ di fatturato, circa 61 gift card |
