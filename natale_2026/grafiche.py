@@ -662,16 +662,16 @@ def testata_offerta(righe=TITOLO_01, nome="testata_01", h=410):
     s += busta_aperta(34, 322, 86, 56, rot=-7)
 
     # il biglietto del regalo, come il cartellino della landing
-    tx, ty = 138, 268
+    tx, ty = 130, 252
     s += f'<g transform="translate({tx} {ty}) rotate(-4)" filter="url(#ombra)">'
-    s += '<path d="M22,0H252Q262,0 262,10V88Q262,98 252,98H22L0,49Z" fill="url(#carta-r)" stroke="#E6D3AC" stroke-width="1"/>'
-    s += '<path d="M26,6H250Q256,6 256,12V86Q256,92 250,92H26L8,49Z" fill="none" stroke="#E5AC4A" stroke-width="1.1" stroke-dasharray="2.5 3.5" opacity=".85"/>'
-    s += '<circle cx="24" cy="49" r="6" fill="#002552"/><circle cx="24" cy="49" r="6" fill="none" stroke="#E5AC4A" stroke-width="2.2"/>'
-    s += '<text x="160" y="28" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="21" fill="#E8434A">Il regalo di Natale</text>'
-    s += '<text x="158" y="61" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-style="italic" font-weight="600" font-size="33" letter-spacing="-0.8" fill="#002552">4 trattamenti</text>'
-    s += '<text x="160" y="84" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="19" fill="#1D4C93">per mamma, papà o i nonni</text>'
+    s += '<path d="M22,0H264Q274,0 274,10V108Q274,118 264,118H22L0,59Z" fill="url(#carta-r)" stroke="#E6D3AC" stroke-width="1"/>'
+    s += '<path d="M26,6H262Q268,6 268,12V106Q268,112 262,112H26L8,59Z" fill="none" stroke="#E5AC4A" stroke-width="1.1" stroke-dasharray="2.5 3.5" opacity=".85"/>'
+    s += '<circle cx="24" cy="59" r="6" fill="#002552"/><circle cx="24" cy="59" r="6" fill="none" stroke="#E5AC4A" stroke-width="2.2"/>'
+    s += '<text x="156" y="28" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="21" fill="#E8434A">Il regalo di Natale</text>'
+    s += '<text x="154" y="62" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-style="italic" font-weight="600" font-size="33" letter-spacing="-0.8" fill="#002552">4 trattamenti</text>'
+    s += '<text x="156" y="85" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="21" fill="#1D4C93">per genitori, nonni</text><text x="156" y="105" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="21" fill="#1D4C93">e persone care</text>'
     s += "</g>"
-    s += fiocco(tx + 20, ty + 47, 0.52, oro=True)
+    s += fiocco(tx + 20, ty + 57, 0.52, oro=True)
     for x, y, r, col in [(132, 252, 6, ORO), (418, 300, 7, ORO), (300, 250, 4, "#FFFFFF"), (20, 306, 5, ORO)]:
         s += stella(x, y, r, col, 0.95)
     s += '<path d="M-10,398Q170,386 340,396T578,392L578,420L-10,420Z" fill="#FFFFFF"/>'
